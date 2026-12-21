@@ -2,6 +2,7 @@ import type { AppConfig } from '../config';
 import type { ChangeEvent, GameSnapshot } from '../types';
 import { formatIDR } from '../utils/money';
 import { isSafeSteamImage } from '../steam/validation';
+import { isWhitelisted } from '../utils/keywords';
 
 export interface DiscordEmbed {
   title?: string;
@@ -16,12 +17,16 @@ export interface DiscordEmbed {
 
 export interface DiscordMessage {
   username: string;
+  content?: string;
+  allowed_mentions?: { roles: string[] };
   embeds: DiscordEmbed[];
   components?: Array<{
     type: 1;
     components: Array<{ type: 2; style: 5; label: string; url: string }>;
   }>;
 }
+
+const EMBEDS_PER_MESSAGE = 5;
 
 export const NOTIFICATION_LABELS: Record<ChangeEvent['type'], string> = {
   NEW_DISCOUNT: 'Diskon baru',
@@ -67,57 +72,107 @@ function priceFields(game: GameSnapshot, region: string): DiscordEmbed['fields']
   ];
 }
 
-export function buildNotificationMessage(
+function buildNotificationEmbed(
   event: ChangeEvent,
   config: AppConfig,
-  timestamp = new Date().toISOString(),
-): DiscordMessage {
-  const link = safeSteamUrl(event.game.url);
+  timestamp: string,
+): DiscordEmbed {
+  const game = event.game;
   const fields: NonNullable<DiscordEmbed['fields']> = [
     { name: 'Jenis notifikasi', value: NOTIFICATION_LABELS[event.type], inline: true },
-    ...(priceFields(event.game, regionLabel(config)) ?? []),
+    ...(priceFields(game, regionLabel(config)) ?? []),
   ];
 
   if (event.previous && event.type !== 'DISCOUNT_ENDED') {
-    const oldDiscount = `${event.previous.discountPercent}%`;
-    const newDiscount = `${event.game.discountPercent}%`;
     fields.push({
       name: 'Perubahan diskon',
-      value: `${oldDiscount} → ${newDiscount} | ${formatIDR(event.previous.currentPrice)} → ${formatIDR(event.game.currentPrice)}`,
+      value: `${event.previous.discountPercent}% → ${game.discountPercent}% | ${formatIDR(event.previous.currentPrice)} → ${formatIDR(game.currentPrice)}`,
       inline: false,
     });
   }
   if (event.type === 'DISCOUNT_ENDED') {
-    fields.push({
-      name: 'Kembali ke harga normal',
-      value: formatIDR(event.game.normalPrice),
-      inline: true,
-    });
+    fields.push({ name: 'Kembali ke harga normal', value: formatIDR(game.normalPrice), inline: true });
+  }
+
+  const reviewText = [
+    game.metacriticScore !== undefined ? `Metacritic **${game.metacriticScore}**` : undefined,
+    game.reviewPercent !== undefined
+      ? `**${game.reviewPercent}% positif** dari ${(game.reviewCount ?? 0).toLocaleString('id-ID')} ulasan`
+      : game.reviewCount
+        ? `${game.reviewCount.toLocaleString('id-ID')} ulasan Steam`
+        : undefined,
+  ].filter(Boolean);
+  if (reviewText.length > 0) {
+    fields.push({ name: 'Kualitas (Steam)', value: reviewText.join(' • '), inline: false });
   }
 
   const embed: DiscordEmbed = {
-    title: truncate(event.game.name, 256),
-    url: link,
+    title: truncate(game.name, 256),
+    url: safeSteamUrl(game.url),
     color: COLORS[event.type],
     timestamp,
     fields,
     footer: { text: 'Steam Sale Monitor • Sumber: Steam Store resmi' },
   };
-  if (isSafeSteamImage(event.game.imageUrl)) embed.thumbnail = { url: event.game.imageUrl };
+  if (isSafeSteamImage(game.imageUrl)) embed.thumbnail = { url: game.imageUrl };
+  return embed;
+}
 
-  const message: DiscordMessage = {
-    username: 'Steam Sale Monitor',
-    embeds: [embed],
-  };
-  if (link) {
-    message.components = [
-      {
-        type: 1,
-        components: [{ type: 2, style: 5, label: 'Lihat di Steam', url: link }],
-      },
-    ];
+function shouldPing(event: ChangeEvent, config: AppConfig): boolean {
+  if (!config.discordRoleId) return false;
+  return (
+    isWhitelisted(event.game.name, config.whitelistKeywords) ||
+    (config.pingDiscountPercent > 0 && event.game.discountPercent >= config.pingDiscountPercent)
+  );
+}
+
+/** Kirim maksimal 5 embed per pesan, dengan header di pesan pertama. */
+export function buildNotificationMessages(
+  events: ChangeEvent[],
+  config: AppConfig,
+  timestamp = new Date().toISOString(),
+): DiscordMessage[] {
+  const messages: DiscordMessage[] = [];
+  for (let offset = 0; offset < events.length; offset += EMBEDS_PER_MESSAGE) {
+    const batch = events.slice(offset, offset + EMBEDS_PER_MESSAGE);
+    const links = batch
+      .map((event) => safeSteamUrl(event.game.url))
+      .filter((url): url is string => Boolean(url));
+
+    const message: DiscordMessage = {
+      username: 'Steam Sale Monitor',
+      embeds: batch.map((event) => buildNotificationEmbed(event, config, timestamp)),
+    };
+    if (links.length > 0) {
+      message.components = [
+        {
+          type: 1,
+          components: links.map((url, index) => ({
+            type: 2,
+            style: 5,
+            label: `Game ${index + 1}`,
+            url,
+          })),
+        },
+      ];
+    }
+    if (offset === 0) message.content = '🎮 **Diskon game Steam baru!**';
+    if (batch.some((event) => shouldPing(event, config))) {
+      message.content = `<@&${config.discordRoleId}> ${message.content ?? ''}`.trim();
+      message.allowed_mentions = { roles: [config.discordRoleId] };
+    }
+    messages.push(message);
   }
-  return message;
+  return messages;
+}
+
+/** Pembungkus untuk satu event (dipakai test/kebutuhan single message). */
+export function buildNotificationMessage(
+  event: ChangeEvent,
+  config: AppConfig,
+  timestamp = new Date().toISOString(),
+): DiscordMessage {
+  return buildNotificationMessages([event], config, timestamp)[0];
 }
 
 export interface DailySummaryData {

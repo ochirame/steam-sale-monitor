@@ -6,7 +6,8 @@ Proyek ini **tidak memakai** SteamDB, IsThereAnyDeal, CheapShark, atau API/agreg
 
 - `https://store.steampowered.com/api/featuredcategories/?cc=id&l=indonesian` — sumber utama daftar diskon
 - `https://store.steampowered.com/search/?specials=1&cc=id` — fallback bila endpoint utama kosong/gagal
-- `https://store.steampowered.com/api/appdetails/?appids={APPID}&cc=id&l=indonesian` — validasi opsional bahwa produk benar-benar `game` (bukan DLC/bundle)
+- `https://store.steampowered.com/api/appdetails/?appids={APPID}&cc=id&l=indonesian` — validasi opsional bahwa produk benar-benar `game` (bukan DLC/bundle), serta skor Metacritic/jumlah ulasan
+- `https://store.steampowered.com/appreviews/{APPID}?json=1` — persentase ulasan positif, hanya dipanggil saat filter ulasan aktif (tetap server resmi Steam)
 
 > Endpoint storefront Steam bukan API dengan jaminan stabilitas. Klien sudah menerapkan validasi struktur, timeout, retry exponential backoff (termasuk HTTP 429 + `Retry-After`), rate limiting, caching, dan penanganan error.
 
@@ -16,7 +17,12 @@ Proyek ini **tidak memakai** SteamDB, IsThereAnyDeal, CheapShark, atau API/agreg
 - Deteksi diskon baru, diskon naik/turun, perubahan harga, dan diskon berakhir.
 - Deduplikasi notifikasi berdasarkan App ID + signature harga/diskon.
 - Simpan riwayat perubahan di `state.json`.
-- Filter diskon minimum (`MIN_DISCOUNT_PERCENT`) dan harga maksimum (`MAX_PRICE_IDR`).
+- Filter diskon minimum, harga minimum/maksimum (`MIN_DISCOUNT_PERCENT`, `MIN_PRICE_IDR`, `MAX_PRICE_IDR`).
+- Filter kualitas dari data Steam: persentase ulasan positif, jumlah ulasan minimum, dan skor Metacritic minimum.
+- Whitelist kata kunci: game incaran lolos walau diskon kecil dan memicu ping role.
+- Ping role Discord otomatis untuk diskon besar (`PING_DISCOUNT_PERCENT`).
+- Kirim maksimal 5 embed per pesan dengan header grup dan tombol Steam.
+- Peringatan otomatis kalau Steam gagal dicek 3 siklus berturut-turut, plus notifikasi saat pulih.
 - Ringkasan harian sekali sehari pukul 09.00 WIB (bisa diubah).
 - Discord Embed dengan thumbnail, harga Rupiah, regional, jenis notifikasi, dan tombol ke halaman Steam.
 - Dijalankan tiap 30 menit lewat GitHub Actions (`schedule` + `workflow_dispatch`).
@@ -82,7 +88,9 @@ Di repository GitHub: **Settings → Secrets and variables → Actions → New r
 | `MIN_DISCOUNT_PERCENT` | Tidak | `20` | Diskon minimal yang dinotifikasi. Kosong/ tidak di-set = `1`. |
 | `MAX_PRICE_IDR` | Tidak | `150000` | Harga diskon maksimum dalam Rupiah, tanpa titik. `0` = tanpa batas. |
 
-Secrets tambahan tidak diperlukan; GitHub menyediakan `GITHUB_TOKEN` otomatis untuk commit state.
+Pengaturan tambahan (filter kualitas, whitelist, ping role) memakai **Repository variables**, bukan Secrets, karena bukan kredensial: **Settings → Secrets and variables → Actions → Variables → New repository variable**. Semua sudah punya default aman, jadi bisa dikosongkan.
+
+Secrets lain tidak diperlukan; GitHub menyediakan `GITHUB_TOKEN` otomatis untuk commit state.
 
 ### Variabel opsional (`.env` / environment variable)
 
@@ -93,6 +101,14 @@ Secrets tambahan tidak diperlukan; GitHub menyediakan `GITHUB_TOKEN` otomatis un
 | `STEAM_CURRENCY` | `IDR` | Mata uang yang diterima |
 | `MONITOR_INTERVAL_MINUTES` | `30` | Interval mode `dev:loop` |
 | `MISSED_RUNS_BEFORE_ENDED` | `2` | Run berturut-turut sebelum diskon dinyatakan berakhir |
+| `MIN_PRICE_IDR` | `0` | Harga diskon minimum (Rupiah). `0` = tanpa batas |
+| `WHITELIST_KEYWORDS` | kosong | Kata kunci incaran, pisahkan koma. Lolos dari minimum diskon & memicu ping |
+| `PING_DISCOUNT_PERCENT` | `80` | Ping role jika diskon ≥ nilai ini. `0` = nonaktif |
+| `ROLE_ID_DISCOUNT` | kosong | ID role Discord yang di-mention saat ping |
+| `MIN_REVIEW_PERCENT` | `0` | Minimum persentase ulasan positif. `0` = nonaktif |
+| `MIN_REVIEW_COUNT` | `20000` | Persentase ulasan baru dinilai jika ulasan ≥ angka ini |
+| `MIN_METACRITIC` | `0` | Skor Metacritic minimum. `0` = nonaktif |
+| `ALLOW_UNRATED` | `true` | Izinkan game tanpa data ulasan |
 | `VALIDATE_WITH_APPDETAILS` | `true` | Validasi tipe produk via `appdetails` |
 | `APPDETAILS_VALIDATION_LIMIT` | `25` | Maks. validasi `appdetails` per run |
 | `ENABLE_DAILY_SUMMARY` | `true` | Aktifkan ringkasan harian |
@@ -146,6 +162,7 @@ src/
 │   └── webhook.ts         # Pengirim Incoming Webhook
 └── utils/
     ├── http.ts            # Timeout, retry/backoff, 429, rate limit, cache
+    ├── keywords.ts        # Normalisasi & pencocokan whitelist
     ├── logger.ts          # Logger yang menyaring webhook URL
     ├── money.ts           # Parser & formatter IDR
     └── redact.ts          # Redaksi rahasia

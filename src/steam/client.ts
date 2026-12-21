@@ -1,5 +1,5 @@
 import type { AppConfig } from '../config';
-import type { CacheEntry, GameSnapshot, SourceResult } from '../types';
+import type { CacheEntry, GameSnapshot, QualityInfo, SourceResult } from '../types';
 import { HttpClient } from '../utils/http';
 import type { Logger } from '../utils/logger';
 import { parseFeaturedCategories, parseSearchHtml } from './parser';
@@ -7,7 +7,7 @@ import { isSafeSteamImage } from './validation';
 
 type DetailStatus = 'ok' | 'invalid' | 'unavailable';
 
-interface AppDetailsInfo {
+interface AppDetailsInfo extends QualityInfo {
   status: DetailStatus;
   name?: string;
   imageUrl?: string;
@@ -25,6 +25,8 @@ interface RawAppDetails {
           name?: string;
           header_image?: string;
           is_free?: boolean;
+          recommendations?: { total?: number };
+          metacritic?: { score?: number };
           price_overview?: {
             currency?: string;
             initial?: number;
@@ -148,10 +150,88 @@ export class SteamClient {
         this.logger.debug(`Melewati App ID ${game.appId}: bukan product type "game".`);
         continue;
       }
-      output.push(enrichGame(game, info));
+      const enriched = enrichGame(game, info);
+      if (
+        this.config.minReviewPercent > 0 &&
+        (enriched.reviewCount ?? 0) >= this.config.minReviewCount
+      ) {
+        const percent = await this.fetchReviewPercent(enriched.appId, cache, now);
+        if (percent !== undefined) enriched.reviewPercent = percent;
+      }
+      output.push(enriched);
     }
 
     return { games: output, cache };
+  }
+
+  /** Filter kualitas memakai data resmi Steam (appdetails + appreviews). */
+  filterByQuality(games: GameSnapshot[]): GameSnapshot[] {
+    return games.filter((game) => {
+      if (
+        this.config.minMetacritic > 0 &&
+        game.metacriticScore !== undefined &&
+        game.metacriticScore < this.config.minMetacritic
+      ) {
+        this.logger.debug(`Ditolak: ${game.name} (metacritic ${game.metacriticScore})`);
+        return false;
+      }
+      if (game.reviewCount === 0 || game.reviewCount === undefined) {
+        return this.config.allowUnrated;
+      }
+      if (game.reviewCount < this.config.minReviewCount) return true;
+      if (
+        this.config.minReviewPercent > 0 &&
+        game.reviewPercent !== undefined &&
+        game.reviewPercent < this.config.minReviewPercent
+      ) {
+        this.logger.debug(
+          `Ditolak: ${game.name} (ulasan ${game.reviewPercent}% dari ${game.reviewCount} ulasan)`,
+        );
+        return false;
+      }
+      return true;
+    });
+  }
+
+  private async fetchReviewPercent(
+    appId: number,
+    cache: Record<string, CacheEntry>,
+    now: Date,
+  ): Promise<number | undefined> {
+    const key = `appreviews:${appId}`;
+    const cached = cache[key];
+    if (cached && Date.parse(cached.expiresAt) > now.getTime() && cached.value) {
+      return typeof cached.value === 'number' ? cached.value : undefined;
+    }
+
+    const url = `https://store.steampowered.com/appreviews/${appId}?json=1&language=all&purchase_type=all&num_per_page=0&cc=${this.config.countryCode}&l=${this.config.language}`;
+    let percent: number | undefined;
+    try {
+      const payload = await this.http.requestJson<{
+        success?: number;
+        query_summary?: { total_positive?: number; total_reviews?: number };
+      }>(url, {
+        headers: this.steamHeaders,
+        label: `Steam appreviews ${appId}`,
+        cacheTtlMs: this.config.cacheTtlMinutes * 60_000,
+      });
+      const summary = payload?.query_summary;
+      const total = summary?.total_reviews ?? 0;
+      const positive = summary?.total_positive ?? 0;
+      if (payload?.success === 1 && total > 0) {
+        percent = Math.round((positive / total) * 100);
+      }
+    } catch (error) {
+      this.logger.debug(
+        `appreviews ${appId} gagal: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+
+    cache[key] = {
+      expiresAt: new Date(now.getTime() + this.config.appDetailsCacheTtlMinutes * 60_000).toISOString(),
+      value: percent ?? null,
+    };
+    return percent;
   }
 
   private async fetchAppDetails(appId: number): Promise<AppDetailsInfo> {
@@ -185,6 +265,8 @@ export class SteamClient {
         normalPrice: hasPrice ? overview!.initial : undefined,
         currentPrice: hasPrice ? overview!.final : undefined,
         discountPercent: hasPrice ? overview!.discount_percent : undefined,
+        reviewCount: typeof data.recommendations?.total === 'number' ? data.recommendations.total : undefined,
+        metacriticScore: typeof data.metacritic?.score === 'number' ? data.metacritic.score : undefined,
       };
     } catch (error) {
       this.logger.debug(
@@ -199,6 +281,8 @@ function enrichGame(game: GameSnapshot, info: AppDetailsInfo): GameSnapshot {
   const enriched: GameSnapshot = { ...game };
   if (info.name) enriched.name = info.name;
   if (info.imageUrl) enriched.imageUrl = info.imageUrl;
+  if (info.reviewCount !== undefined) enriched.reviewCount = info.reviewCount;
+  if (info.metacriticScore !== undefined) enriched.metacriticScore = info.metacriticScore;
 
   // Hanya pakai harga appdetails jika skalanya masuk akal terhadap data storefront.
   if (

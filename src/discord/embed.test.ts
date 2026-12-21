@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../config';
 import type { ChangeEvent, GameSnapshot } from '../types';
-import { buildNotificationMessage, NOTIFICATION_LABELS } from './embed';
+import { buildNotificationMessage, buildNotificationMessages, NOTIFICATION_LABELS } from './embed';
 
 const config = loadConfig({ DISCORD_WEBHOOK_URL: '' });
 const game: GameSnapshot = {
@@ -43,5 +43,30 @@ describe('buildNotificationMessage', () => {
       config,
     );
     expect(message.embeds[0].thumbnail).toBeUndefined();
+  });
+
+  it('mengelompokkan maksimal 5 embed per pesan dan ping role saat diskon besar', () => {
+    const pingConfig = loadConfig({
+      DISCORD_WEBHOOK_URL: '',
+      ROLE_ID_DISCOUNT: '123456789',
+      PING_DISCOUNT_PERCENT: '80',
+      WHITELIST_KEYWORDS: 'hades',
+    });
+    const events: ChangeEvent[] = Array.from({ length: 6 }, (_, index) => ({
+      ...event,
+      appId: 100 + index,
+      game: { ...game, appId: 100 + index, name: `Game ${index}`, discountPercent: 50 + index * 8 },
+    }));
+
+    const messages = buildNotificationMessages(events, pingConfig);
+    expect(messages).toHaveLength(2);
+    expect(messages[0].embeds).toHaveLength(5);
+    expect(messages[1].embeds).toHaveLength(1);
+    expect(messages[0].content).toContain('<@&123456789>');
+    expect(messages[0].content).toContain('Diskon game Steam baru');
+    expect(messages[0].allowed_mentions).toEqual({ roles: ['123456789'] });
+    expect(messages[1].content).toContain('<@&123456789>');
+    expect(messages[1].content).not.toContain('Diskon game Steam baru');
+    expect(messages[0].components?.[0].components).toHaveLength(5);
   });
 });

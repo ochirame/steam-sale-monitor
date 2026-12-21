@@ -1,9 +1,12 @@
 import type { ChangeEvent, GameRecord, GameSnapshot } from './types';
+import { isWhitelisted } from './utils/keywords';
 
 export interface DetectionOptions {
   now: string;
   minDiscountPercent: number;
+  minPriceIdr: number;
   maxPriceIdr: number;
+  whitelistKeywords: string[];
   missedRunsBeforeEnded: number;
   /** Run pertama (state kosong) hanya membuat baseline, tidak mengirim notifikasi. */
   isBaseline: boolean;
@@ -13,9 +16,17 @@ export interface DetectionOptions {
 
 export function qualifiesForNotification(
   game: GameSnapshot,
-  options: Pick<DetectionOptions, 'minDiscountPercent' | 'maxPriceIdr'>,
+  options: Pick<
+    DetectionOptions,
+    'minDiscountPercent' | 'minPriceIdr' | 'maxPriceIdr' | 'whitelistKeywords'
+  >,
 ): boolean {
-  if (game.discountPercent < options.minDiscountPercent) return false;
+  // Game yang masuk whitelist boleh lolos walau diskonnya di bawah minimum global.
+  const minDiscount = isWhitelisted(game.name, options.whitelistKeywords)
+    ? 0
+    : options.minDiscountPercent;
+  if (game.discountPercent < minDiscount) return false;
+  if (options.minPriceIdr > 0 && game.currentPrice < options.minPriceIdr) return false;
   if (options.maxPriceIdr > 0 && game.currentPrice > options.maxPriceIdr) return false;
   return true;
 }

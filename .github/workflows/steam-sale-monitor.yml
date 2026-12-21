@@ -40,6 +40,14 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           MIN_DISCOUNT_PERCENT: ${{ secrets.MIN_DISCOUNT_PERCENT }}
           MAX_PRICE_IDR: ${{ secrets.MAX_PRICE_IDR }}
+          MIN_PRICE_IDR: ${{ vars.MIN_PRICE_IDR }}
+          WHITELIST_KEYWORDS: ${{ vars.WHITELIST_KEYWORDS }}
+          PING_DISCOUNT_PERCENT: ${{ vars.PING_DISCOUNT_PERCENT }}
+          ROLE_ID_DISCOUNT: ${{ vars.ROLE_ID_DISCOUNT }}
+          MIN_REVIEW_PERCENT: ${{ vars.MIN_REVIEW_PERCENT }}
+          MIN_REVIEW_COUNT: ${{ vars.MIN_REVIEW_COUNT }}
+          MIN_METACRITIC: ${{ vars.MIN_METACRITIC }}
+          ALLOW_UNRATED: ${{ vars.ALLOW_UNRATED }}
         run: npm run monitor
 
       - name: Simpan perubahan state.json

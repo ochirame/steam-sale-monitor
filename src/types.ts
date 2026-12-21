@@ -16,6 +16,16 @@ export interface GameSnapshot {
   discountPercent: number;
   currency: string;
   url: string;
+  /** Metadata kualitas (tidak disimpan di state, hanya dipakai filter/embed). */
+  reviewPercent?: number;
+  reviewCount?: number;
+  metacriticScore?: number;
+}
+
+export interface QualityInfo {
+  reviewPercent?: number;
+  reviewCount?: number;
+  metacriticScore?: number;
 }
 
 /** Data game yang disimpan di state.json. */
@@ -53,6 +63,11 @@ export interface MonitorState {
   dailySummary?: {
     /** Tanggal WIB (YYYY-MM-DD) summaries terakhir dikirim. */
     lastDate?: string;
+  };
+  health?: {
+    consecutiveFailures: number;
+    lastFailureAt?: string;
+    lastSuccessAt?: string;
   };
   cache?: Record<string, CacheEntry>;
 }

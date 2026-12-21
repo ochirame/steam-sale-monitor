@@ -6,7 +6,9 @@ import type { GameRecord, GameSnapshot, MonitorState } from './types';
 const options = (overrides: Partial<DetectionOptions> = {}): DetectionOptions => ({
   now: '2026-01-01T00:00:00.000Z',
   minDiscountPercent: 1,
+  minPriceIdr: 0,
   maxPriceIdr: 0,
+  whitelistKeywords: [],
   missedRunsBeforeEnded: 2,
   isBaseline: false,
   skipEndedDetection: false,
@@ -74,10 +76,19 @@ describe('detectChanges', () => {
     expect(detectChanges(prev, [game({ name: 'Nama baru saja' })], options())).toEqual([]);
   });
 
-  it('memfilter diskon minimum dan harga maksimum', () => {
+  it('memfilter diskon minimum, harga minimum, dan harga maksimum', () => {
     expect(detectChanges({}, [game({ discountPercent: 5 })], options({ minDiscountPercent: 10 }))).toEqual([]);
     expect(detectChanges({}, [game()], options({ maxPriceIdr: 90_000 }))).toEqual([]);
+    expect(detectChanges({}, [game()], options({ minPriceIdr: 120_000 }))).toEqual([]);
     expect(detectChanges({}, [game()], options({ minDiscountPercent: 50, maxPriceIdr: 100_000 }))).toHaveLength(1);
+  });
+
+  it('mengizinkan game whitelist lolos walau diskon di bawah minimum', () => {
+    const discounted = game({ name: 'Hades II', discountPercent: 5, currentPrice: 190_000 });
+    expect(detectChanges({}, [discounted], options({ minDiscountPercent: 20 }))).toEqual([]);
+    expect(
+      detectChanges({}, [discounted], options({ minDiscountPercent: 20, whitelistKeywords: ['hades'] })),
+    ).toHaveLength(1);
   });
 
   it('mendeteksi diskon berakhir setelah dua kali tidak muncul', () => {
@@ -106,7 +117,9 @@ describe('applySnapshot (dedup notifikasi)', () => {
   const trackerOptions = {
     now: '2026-01-01T00:00:00.000Z',
     minDiscountPercent: 1,
+    minPriceIdr: 0,
     maxPriceIdr: 0,
+    whitelistKeywords: [],
     missedRunsBeforeEnded: 2,
     isBaseline: false,
     skipEndedDetection: false,

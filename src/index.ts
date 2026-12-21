@@ -1,10 +1,10 @@
 import { loadConfig, type AppConfig } from './config';
-import { buildDailySummaryMessage, buildNotificationMessage, type DailySummaryData } from './discord/embed';
+import { buildDailySummaryMessage, buildNotificationMessages, type DailySummaryData } from './discord/embed';
 import { DiscordWebhook } from './discord/webhook';
 import { SteamClient } from './steam/client';
 import { Storage } from './storage';
 import { applySnapshot } from './tracker';
-import type { ChangeEvent, GameSnapshot, MonitorState } from './types';
+import type { ChangeEvent, GameSnapshot, MonitorState, SourceResult } from './types';
 import { HttpClient } from './utils/http';
 import { Logger } from './utils/logger';
 import { redactSecrets } from './utils/redact';
@@ -90,36 +90,77 @@ export async function runOnce(config: AppConfig, logger: Logger): Promise<void> 
   const webhook = new DiscordWebhook(config, logger);
 
   const previous = await storage.read();
-  const source = await steam.getDiscountedGames();
   const nowDate = new Date();
   const now = nowDate.toISOString();
 
+  const recordFailure = async (reason: string): Promise<void> => {
+    const consecutive = (previous.health?.consecutiveFailures ?? 0) + 1;
+    const failedState: MonitorState = {
+      ...previous,
+      health: {
+        ...previous.health,
+        consecutiveFailures: consecutive,
+        lastFailureAt: now,
+      },
+    };
+    await storage.write(failedState);
+    logger.error(`Steam gagal dicek (${consecutive}x berturut-turut): ${reason}`);
+    if (consecutive === 3 && config.webhookUrl) {
+      try {
+        await webhook.sendText(
+          '⚠️ **Steam gagal dicek 3 siklus berturut-turut.** Cek log GitHub Actions dan koneksi jaringan.',
+        );
+      } catch (error) {
+        logger.error(redactSecrets(error, config.webhookUrl));
+      }
+    }
+  };
+
+  let source: SourceResult;
+  try {
+    source = await steam.getDiscountedGames();
+  } catch (error) {
+    await recordFailure(error instanceof Error ? error.message : String(error));
+    return;
+  }
+
   const validated = await steam.validateAndEnrich(source.games, previous.cache ?? {}, nowDate);
-  const games = validated.games;
+  const games = steam.filterByQuality(validated.games);
 
   if (isDegraded(previous, games)) {
-    logger.warn(
-      `Hasil Steam mencurigakan (${games.length} game vs ${Object.keys(previous.games).length} di state). ` +
-        'Run dibatalkan tanpa notifikasi dan tanpa perubahan state.',
+    await recordFailure(
+      `hasil mencurigakan (${games.length} game vs ${Object.keys(previous.games).length} di state)`,
     );
     return;
   }
 
+  const recovered = (previous.health?.consecutiveFailures ?? 0) >= 3;
   const result = applySnapshot(previous, games, {
     now,
     minDiscountPercent: config.minDiscountPercent,
+    minPriceIdr: config.minPriceIdr,
     maxPriceIdr: config.maxPriceIdr,
+    whitelistKeywords: config.whitelistKeywords,
     missedRunsBeforeEnded: config.missedRunsBeforeEnded,
     isBaseline: !previous.initialized,
     skipEndedDetection: false,
     maxHistoryEntries: config.maxHistoryEntries,
     cache: validated.cache,
+    health: recovered
+      ? { consecutiveFailures: 0, lastSuccessAt: now }
+      : previous.health ?? { consecutiveFailures: 0 },
   });
   const nextState = result.state;
 
-  const messages = result.events.map((event: ChangeEvent) =>
-    buildNotificationMessage(event, config, now),
-  );
+  if (recovered && config.webhookUrl) {
+    try {
+      await webhook.sendText('✅ **Steam sudah normal lagi.** Pemantauan diskon kembali berjalan.');
+    } catch (error) {
+      logger.error(redactSecrets(error, config.webhookUrl));
+    }
+  }
+
+  const messages = buildNotificationMessages(result.events, config, now);
 
   const wib = wibDateTime(nowDate);
   let summarySent = false;

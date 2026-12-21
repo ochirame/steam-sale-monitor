@@ -4,6 +4,7 @@ import type { CacheEntry, ChangeEvent, GameRecord, GameSnapshot, MonitorState } 
 export interface TrackerOptions extends DetectionOptions {
   maxHistoryEntries: number;
   cache?: Record<string, CacheEntry>;
+  health?: MonitorState['health'];
   extraChanged?: boolean;
 }
 
@@ -20,6 +21,7 @@ export function createInitialState(): MonitorState {
     games: {},
     notifications: { lastNotified: {}, history: [] },
     dailySummary: {},
+    health: { consecutiveFailures: 0 },
     cache: {},
   };
 }
@@ -41,12 +43,22 @@ function snapshotKey(game: GameSnapshot): string {
   });
 }
 
+/** Metadata kualitas sengaja tidak ikut disimpan supaya state tidak berubah tiap run. */
+function stripQuality(game: GameSnapshot): GameSnapshot {
+  const { reviewPercent: _p, reviewCount: _c, metacriticScore: _m, ...rest } = game;
+  void _p;
+  void _c;
+  void _m;
+  return rest;
+}
+
 function asRecord(game: GameSnapshot, previous: GameRecord | undefined, now: string): GameRecord {
-  if (previous && previous.missedRuns === 0 && snapshotKey(previous) === snapshotKey(game)) {
+  const base = stripQuality(game);
+  if (previous && previous.missedRuns === 0 && snapshotKey(previous) === snapshotKey(base)) {
     return previous;
   }
   return {
-    ...game,
+    ...base,
     firstSeenAt: previous?.firstSeenAt ?? now,
     lastSeenAt: now,
     missedRuns: 0,
@@ -104,6 +116,7 @@ export function applySnapshot(
     games: nextGames,
     notifications: { lastNotified, history },
     dailySummary: previous.dailySummary ?? {},
+    health: options.health ?? previous.health,
     cache: options.cache ?? previous.cache ?? {},
   };
 
@@ -112,6 +125,7 @@ export function applySnapshot(
     uniqueEvents.length > 0 ||
     !sameJson(previous.games, nextGames) ||
     !sameJson(previous.notifications.lastNotified, lastNotified) ||
+    !sameJson(previous.health, nextState.health) ||
     !sameJson(previous.cache, nextState.cache) ||
     options.extraChanged === true;
 

@@ -78,4 +78,9 @@ export class DiscordWebhook {
       if (index < messages.length - 1) await sleep(300);
     }
   }
+
+  /** Pesan teks polos untuk peringatan gangguan/pemulihan Steam. */
+  async sendText(content: string): Promise<void> {
+    await this.send({ username: 'Steam Sale Monitor', content, embeds: [] });
+  }
 }
