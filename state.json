@@ -1,11 +1,232 @@
 {
   "version": 1,
-  "initialized": false,
-  "games": {},
+  "initialized": true,
+  "games": {
+    "413150": {
+      "appId": 413150,
+      "name": "Stardew Valley",
+      "normalPrice": 11599900,
+      "currentPrice": 6959900,
+      "discountPercent": 40,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/413150/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "1086940": {
+      "appId": 1086940,
+      "name": "Baldur's Gate 3",
+      "normalPrice": 69999900,
+      "currentPrice": 45499900,
+      "discountPercent": 35,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/1086940/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "1091500": {
+      "appId": 1091500,
+      "name": "Cyberpunk 2077",
+      "normalPrice": 69999900,
+      "currentPrice": 20999900,
+      "discountPercent": 70,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/1091500/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "1174180": {
+      "appId": 1174180,
+      "name": "Red Dead Redemption 2",
+      "normalPrice": 87900000,
+      "currentPrice": 21975000,
+      "discountPercent": 75,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/1174180/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "1245620": {
+      "appId": 1245620,
+      "name": "ELDEN RING",
+      "normalPrice": 59900000,
+      "currentPrice": 38935000,
+      "discountPercent": 35,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/1245620/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "1326470": {
+      "appId": 1326470,
+      "name": "Sons Of The Forest",
+      "normalPrice": 24599900,
+      "currentPrice": 6641900,
+      "discountPercent": 73,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/1326470/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "1426210": {
+      "appId": 1426210,
+      "name": "It Takes Two",
+      "normalPrice": 47900000,
+      "currentPrice": 9580000,
+      "discountPercent": 80,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/1426210/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "2406770": {
+      "appId": 2406770,
+      "name": "Bodycam",
+      "normalPrice": 28499900,
+      "currentPrice": 21374900,
+      "discountPercent": 25,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/2406770/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "3240220": {
+      "appId": 3240220,
+      "name": "Grand Theft Auto V Enhanced",
+      "normalPrice": 43900000,
+      "currentPrice": 21950000,
+      "discountPercent": 50,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/3240220/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
+      "firstSeenAt": "2026-12-21T14:15:30.749Z",
+      "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    }
+  },
   "notifications": {
     "lastNotified": {},
     "history": []
   },
-  "dailySummary": {},
-  "cache": {}
+  "dailySummary": {
+    "lastDate": "2026-12-21"
+  },
+  "cache": {
+    "appdetails:1426210": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "It Takes Two",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
+        "normalPrice": 47900000,
+        "currentPrice": 9580000,
+        "discountPercent": 80
+      }
+    },
+    "appdetails:1245620": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "ELDEN RING",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+        "normalPrice": 59900000,
+        "currentPrice": 38935000,
+        "discountPercent": 35
+      }
+    },
+    "appdetails:1086940": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "Baldur's Gate 3",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
+        "normalPrice": 69999900,
+        "currentPrice": 45499900,
+        "discountPercent": 35
+      }
+    },
+    "appdetails:413150": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "Stardew Valley",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+        "normalPrice": 11599900,
+        "currentPrice": 6959900,
+        "discountPercent": 40
+      }
+    },
+    "appdetails:3240220": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "Grand Theft Auto V Enhanced",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
+        "normalPrice": 43900000,
+        "currentPrice": 21950000,
+        "discountPercent": 50
+      }
+    },
+    "appdetails:1174180": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "Red Dead Redemption 2",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+        "normalPrice": 87900000,
+        "currentPrice": 21975000,
+        "discountPercent": 75
+      }
+    },
+    "appdetails:1326470": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "Sons Of The Forest",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+        "normalPrice": 24599900,
+        "currentPrice": 6641900,
+        "discountPercent": 73
+      }
+    },
+    "appdetails:2406770": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "Bodycam",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
+        "normalPrice": 28499900,
+        "currentPrice": 21374900,
+        "discountPercent": 25
+      }
+    },
+    "appdetails:1091500": {
+      "expiresAt": "2026-12-22T02:15:30.749Z",
+      "value": {
+        "status": "ok",
+        "name": "Cyberpunk 2077",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
+        "normalPrice": 69999900,
+        "currentPrice": 20999900,
+        "discountPercent": 70
+      }
+    }
+  },
+  "lastRunAt": "2026-12-21T14:15:30.749Z"
 }
