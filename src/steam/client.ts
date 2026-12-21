@@ -1,0 +1,219 @@
+import type { AppConfig } from '../config';
+import type { CacheEntry, GameSnapshot, SourceResult } from '../types';
+import { HttpClient } from '../utils/http';
+import type { Logger } from '../utils/logger';
+import { parseFeaturedCategories, parseSearchHtml } from './parser';
+import { isSafeSteamImage } from './validation';
+
+type DetailStatus = 'ok' | 'invalid' | 'unavailable';
+
+interface AppDetailsInfo {
+  status: DetailStatus;
+  name?: string;
+  imageUrl?: string;
+  normalPrice?: number;
+  currentPrice?: number;
+  discountPercent?: number;
+}
+
+interface RawAppDetails {
+  [appId: string]:
+    | {
+        success?: boolean;
+        data?: {
+          type?: string;
+          name?: string;
+          header_image?: string;
+          is_free?: boolean;
+          price_overview?: {
+            currency?: string;
+            initial?: number;
+            final?: number;
+            discount_percent?: number;
+          };
+        };
+      }
+    | undefined;
+}
+
+function dedupeGames(games: GameSnapshot[]): GameSnapshot[] {
+  const byId = new Map<number, GameSnapshot>();
+  for (const game of games) if (!byId.has(game.appId)) byId.set(game.appId, game);
+  return [...byId.values()];
+}
+
+export class SteamClient {
+  constructor(
+    private readonly config: AppConfig,
+    private readonly http: HttpClient,
+    private readonly logger: Logger,
+  ) {}
+
+  private get steamHeaders(): Record<string, string> {
+    return {
+      'Accept-Language': `${this.config.language},id;q=0.9`,
+      'Cache-Control': 'no-cache',
+    };
+  }
+
+  /** Sumber utama: featuredcategories; fallback: halaman search specials. */
+  async getDiscountedGames(): Promise<SourceResult> {
+    const warnings: string[] = [];
+    const cacheTtlMs = this.config.cacheTtlMinutes * 60_000;
+    const featuredUrl = `https://store.steampowered.com/api/featuredcategories/?cc=${this.config.countryCode}&l=${this.config.language}`;
+    const searchUrl = `https://store.steampowered.com/search/?specials=1&cc=${this.config.countryCode}`;
+
+    try {
+      const payload = await this.http.requestJson(featuredUrl, {
+        headers: this.steamHeaders,
+        label: 'Steam featuredcategories',
+        cacheTtlMs,
+        cacheKey: 'featuredcategories',
+      });
+      const games = dedupeGames(parseFeaturedCategories(payload, this.config));
+      if (games.length > 0) {
+        this.logger.info(`Steam featuredcategories: ${games.length} game diskon ditemukan.`);
+        return { games, source: 'featuredcategories', warnings };
+      }
+      warnings.push('Steam featuredcategories tidak mengembalikan game diskon yang valid; mencoba halaman search.');
+    } catch (error) {
+      warnings.push(`Steam featuredcategories gagal: ${error instanceof Error ? error.message : String(error)}`);
+    }
+
+    try {
+      const html = await this.http.requestText(searchUrl, {
+        headers: this.steamHeaders,
+        label: 'Steam search specials',
+        cacheTtlMs,
+        cacheKey: 'search-specials',
+      });
+      const games = dedupeGames(parseSearchHtml(html, this.config));
+      if (games.length > 0) {
+        this.logger.info(`Steam search specials: ${games.length} game diskon ditemukan (fallback).`);
+        return { games, source: 'search', warnings };
+      }
+      warnings.push('Steam search specials tidak mengandung game diskon yang valid.');
+    } catch (error) {
+      warnings.push(`Steam search specials gagal: ${error instanceof Error ? error.message : String(error)}`);
+    }
+
+    for (const warning of warnings) this.logger.warn(warning);
+    // Sengaja gagal: jangan kirim notifikasi "diskon berakhir" saat Steam gangguan.
+    throw new Error('Tidak ada data diskon Steam yang valid. Run dibatalkan tanpa notifikasi.');
+  }
+
+  /**
+   * Validasi opsional via appdetails untuk memastikan product type = game.
+   * Game yang gagal divalidasi karena jaringan tetap dipertahankan (tidak dihapus),
+   * sedangkan game yang terbukti bukan "game" (mis. DLC) dilewati.
+   */
+  async validateAndEnrich(
+    games: GameSnapshot[],
+    sharedCache: Record<string, CacheEntry>,
+    now: Date,
+  ): Promise<{ games: GameSnapshot[]; cache: Record<string, CacheEntry> }> {
+    if (!this.config.validateWithAppDetails || this.config.appDetailsValidationLimit === 0) {
+      return { games, cache: sharedCache };
+    }
+
+    const cache = { ...sharedCache };
+    const output: GameSnapshot[] = [];
+    const limit = this.config.appDetailsValidationLimit;
+    const longTtlMs = this.config.appDetailsCacheTtlMinutes * 60_000;
+    const shortTtlMs = Math.min(longTtlMs, 5 * 60_000);
+
+    for (let index = 0; index < games.length; index += 1) {
+      const game = games[index];
+      if (index >= limit) {
+        output.push(game);
+        continue;
+      }
+
+      const key = `appdetails:${game.appId}`;
+      const cached = cache[key];
+      let info: AppDetailsInfo;
+
+      if (cached && Date.parse(cached.expiresAt) > now.getTime() && cached.value) {
+        info = cached.value as AppDetailsInfo;
+      } else {
+        info = await this.fetchAppDetails(game.appId);
+        const ttl = info.status === 'unavailable' ? shortTtlMs : longTtlMs;
+        cache[key] = {
+          expiresAt: new Date(now.getTime() + ttl).toISOString(),
+          value: info,
+        };
+      }
+
+      if (info.status === 'invalid') {
+        this.logger.debug(`Melewati App ID ${game.appId}: bukan product type "game".`);
+        continue;
+      }
+      output.push(enrichGame(game, info));
+    }
+
+    return { games: output, cache };
+  }
+
+  private async fetchAppDetails(appId: number): Promise<AppDetailsInfo> {
+    const url = `https://store.steampowered.com/api/appdetails/?appids=${appId}&cc=${this.config.countryCode}&l=${this.config.language}`;
+    try {
+      const payload = await this.http.requestJson<RawAppDetails>(url, {
+        headers: this.steamHeaders,
+        label: `Steam appdetails ${appId}`,
+        cacheTtlMs: this.config.cacheTtlMinutes * 60_000,
+      });
+      const entry = payload?.[String(appId)];
+      if (!entry || entry.success !== true || !entry.data) return { status: 'unavailable' };
+      const data = entry.data;
+      if (data.type !== 'game' || data.is_free === true) return { status: 'invalid' };
+
+      const overview = data.price_overview;
+      const currency = overview?.currency?.toUpperCase();
+      const hasPrice =
+        currency === this.config.currency.toUpperCase() &&
+        typeof overview?.initial === 'number' &&
+        typeof overview?.final === 'number' &&
+        typeof overview?.discount_percent === 'number' &&
+        overview.final > 0 &&
+        overview.initial >= overview.final &&
+        overview.discount_percent > 0;
+
+      return {
+        status: 'ok',
+        name: typeof data.name === 'string' && data.name.trim() ? data.name.trim() : undefined,
+        imageUrl: isSafeSteamImage(data.header_image) ? data.header_image : undefined,
+        normalPrice: hasPrice ? overview!.initial : undefined,
+        currentPrice: hasPrice ? overview!.final : undefined,
+        discountPercent: hasPrice ? overview!.discount_percent : undefined,
+      };
+    } catch (error) {
+      this.logger.debug(
+        `Validasi appdetails ${appId} gagal: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return { status: 'unavailable' };
+    }
+  }
+}
+
+function enrichGame(game: GameSnapshot, info: AppDetailsInfo): GameSnapshot {
+  const enriched: GameSnapshot = { ...game };
+  if (info.name) enriched.name = info.name;
+  if (info.imageUrl) enriched.imageUrl = info.imageUrl;
+
+  // Hanya pakai harga appdetails jika skalanya masuk akal terhadap data storefront.
+  if (
+    info.normalPrice !== undefined &&
+    info.currentPrice !== undefined &&
+    info.discountPercent !== undefined &&
+    info.normalPrice > 0 &&
+    info.currentPrice > 0 &&
+    game.normalPrice > 0 &&
+    info.normalPrice / game.normalPrice >= 0.5 &&
+    info.normalPrice / game.normalPrice <= 2
+  ) {
+    enriched.normalPrice = info.normalPrice;
+    enriched.currentPrice = info.currentPrice;
+    enriched.discountPercent = info.discountPercent;
+  }
+  return enriched;
+}
