@@ -30,7 +30,7 @@ function isDegraded(previous: MonitorState, current: GameSnapshot[]): boolean {
   const active = Object.values(previous.games).filter(
     (game) => game.discountPercent > 0 && game.missedRuns === 0,
   ).length;
-  // Penurunan drastis bukan berarti semua diskon berakhir; itu indikasi sumber gagal.
+  // A sharp drop does not mean every discount ended; it indicates a source problem.
   return active >= 20 && current.length < active * 0.3;
 }
 
@@ -72,7 +72,7 @@ function buildSummaryData(
 
 function assertWebhookConfigured(config: AppConfig): void {
   if (!config.webhookUrl) {
-    throw new Error('DISCORD_WEBHOOK_URL belum diatur. Notifikasi dibatalkan.');
+    throw new Error('DISCORD_WEBHOOK_URL is not configured. Notifications cancelled.');
   }
 }
 
@@ -104,11 +104,11 @@ export async function runOnce(config: AppConfig, logger: Logger): Promise<void> 
       },
     };
     await storage.write(failedState);
-    logger.error(`Steam gagal dicek (${consecutive}x berturut-turut): ${reason}`);
+    logger.error(`Steam check failed for ${consecutive} consecutive run(s): ${reason}`);
     if (consecutive === 3 && config.webhookUrl) {
       try {
         await webhook.sendText(
-          '⚠️ **Steam gagal dicek 3 siklus berturut-turut.** Cek log GitHub Actions dan koneksi jaringan.',
+          '⚠️ **Steam check failed for 3 consecutive runs.** Check the GitHub Actions log and network connection.',
         );
       } catch (error) {
         logger.error(redactSecrets(error, config.webhookUrl));
@@ -129,7 +129,7 @@ export async function runOnce(config: AppConfig, logger: Logger): Promise<void> 
 
   if (isDegraded(previous, games)) {
     await recordFailure(
-      `hasil mencurigakan (${games.length} game vs ${Object.keys(previous.games).length} di state)`,
+      `unexpected result (${games.length} game(s) vs ${Object.keys(previous.games).length} in state)`,
     );
     return;
   }
@@ -154,7 +154,7 @@ export async function runOnce(config: AppConfig, logger: Logger): Promise<void> 
 
   if (recovered && config.webhookUrl) {
     try {
-      await webhook.sendText('✅ **Steam sudah normal lagi.** Pemantauan diskon kembali berjalan.');
+      await webhook.sendText('✅ **Steam is back to normal.** Discount monitoring has resumed.');
     } catch (error) {
       logger.error(redactSecrets(error, config.webhookUrl));
     }
@@ -184,15 +184,15 @@ export async function runOnce(config: AppConfig, logger: Logger): Promise<void> 
   if (messages.length > 0) {
     assertWebhookConfigured(config);
     await webhook.sendAll(messages);
-    logger.info(`Terkirim ${messages.length} pesan ke Discord (${result.events.length} notifikasi${summarySent ? ' + 1 ringkasan harian' : ''}).`);
+    logger.info(`Sent ${messages.length} message(s) to Discord (${result.events.length} notification(s)${summarySent ? ' + 1 daily summary' : ''}).`);
   } else {
-    logger.info('Tidak ada perubahan yang perlu dinotifikasi.');
+    logger.info('No changes to notify.');
   }
 
   if (result.changed || summarySent) {
     if (summarySent) nextState.lastRunAt = now;
     await storage.write(nextState);
-    logger.info('state.json diperbarui.');
+    logger.info('state.json updated.');
   }
 }
 
@@ -202,7 +202,7 @@ async function main(): Promise<void> {
     const config = loadConfig();
     logger = new Logger(config);
     if (process.argv.includes('--loop')) {
-      logger.info(`Mode loop aktif: setiap ${config.intervalMinutes} menit.`);
+      logger.info(`Loop mode enabled: every ${config.intervalMinutes} minute(s).`);
       const tick = async (): Promise<void> => {
         try {
           await runOnce(config, logger);

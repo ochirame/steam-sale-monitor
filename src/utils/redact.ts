@@ -1,6 +1,6 @@
 const DISCORD_WEBHOOK_PATTERN = /https?:\/\/(?:[a-z0-9-]+\.)?discord(?:app)?\.com\/api\/webhooks\/[^\s"'<>]+/gi;
 
-/** Pastikan URL webhook/token tidak pernah masuk ke log atau pesan error. */
+/** Ensure webhook URLs and tokens never appear in logs or error messages. */
 export function redactSecrets(input: unknown, webhookUrl?: string): string {
   let text = input instanceof Error ? `${input.name}: ${input.message}` : String(input);
 

@@ -38,9 +38,9 @@ export class Storage {
 
     try {
       const parsed: unknown = JSON.parse(text);
-      if (!isValidState(parsed)) throw new Error('Struktur state.json tidak dikenali.');
+      if (!isValidState(parsed)) throw new Error('Unrecognized state.json structure.');
 
-      // Bersihkan entri cache yang sudah kedaluwarsa.
+      // Discard expired cache entries.
       const cache: Record<string, CacheEntry> = {};
       for (const [key, entry] of Object.entries(parsed.cache ?? {})) {
         if (entry && typeof entry.expiresAt === 'string' && Date.parse(entry.expiresAt) > Date.now()) {
@@ -56,7 +56,7 @@ export class Storage {
     } catch (error) {
       const backup = `${this.config.stateFilePath}.corrupt-${Date.now()}`;
       await fs.writeFile(backup, text, 'utf8');
-      this.logger.error(`state.json rusak, cadangan dibuat di ${path.basename(backup)}. Mulai state kosong.`);
+      this.logger.error(`state.json is corrupted; backup created at ${path.basename(backup)}. Starting with a fresh state.`);
       return createInitialState();
     }
   }
@@ -69,7 +69,7 @@ export class Storage {
     try {
       await fs.rename(temp, target);
     } catch {
-      // Beberapa sistem file menolak rename menimpa file yang sudah ada.
+      // Some file systems refuse to rename over an existing file.
       await fs.copyFile(temp, target);
       await fs.rm(temp, { force: true });
     }

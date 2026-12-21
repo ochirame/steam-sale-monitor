@@ -2,7 +2,7 @@
   "name": "steam-sale-monitor",
   "version": "1.0.0",
   "private": true,
-  "description": "Pemantau diskon Steam Store (region Indonesia) dengan notifikasi Discord Webhook.",
+  "description": "Monitor official Steam Store discounts for Indonesia and send notifications through a Discord webhook.",
   "license": "MIT",
   "engines": {
     "node": ">=18.17"

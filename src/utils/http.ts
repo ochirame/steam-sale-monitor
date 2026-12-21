@@ -41,7 +41,7 @@ function isRetriableStatus(status: number): boolean {
   return status === 429 || status === 408 || status >= 500;
 }
 
-/** HTTP client dengan timeout, retry exponential backoff, rate limit, dan cache in-memory. */
+/** HTTP client with timeouts, exponential backoff retries, rate limiting, and an in-memory cache. */
 export class HttpClient {
   private chain: Promise<void> = Promise.resolve();
   private requestTimes: number[] = [];
@@ -50,7 +50,7 @@ export class HttpClient {
 
   constructor(private readonly options: HttpClientOptions) {}
 
-  /** Antre slot request agar tidak membanjiri Steam. */
+  /** Queue request slots so we do not overwhelm Steam. */
   private async acquireSlot(): Promise<void> {
     const slot = this.chain.then(async () => {
       let now = Date.now();
@@ -108,7 +108,7 @@ export class HttpClient {
         if (!response.ok) {
           const error = new HttpError(
             response.status,
-            `${options.label ?? 'Request'} gagal dengan HTTP ${response.status}`,
+            `${options.label ?? 'Request'} failed with HTTP ${response.status}`,
           );
           if (!isRetriableStatus(response.status) || attempt === this.options.maxRetries) {
             throw error;
@@ -120,7 +120,7 @@ export class HttpClient {
             parseRetryAfter(response.headers.get('retry-after')) ?? backoff + jitter,
           );
           this.options.onRetry?.(
-            `${options.label ?? 'Request'} HTTP ${response.status}, retry ${attempt}/${this.options.maxRetries} dalam ${retryDelayMs} ms`,
+            `${options.label ?? 'Request'} HTTP ${response.status}, retry ${attempt}/${this.options.maxRetries} in ${retryDelayMs} ms`,
           );
           lastError = error;
         } else {
@@ -139,7 +139,7 @@ export class HttpClient {
         const jitter = Math.floor(Math.random() * Math.min(250, backoff));
         retryDelayMs = Math.min(60_000, backoff + jitter);
         this.options.onRetry?.(
-          `${options.label ?? 'Request'} error (${timeout ? 'timeout' : 'network'}), retry ${attempt}/${this.options.maxRetries} dalam ${retryDelayMs} ms`,
+          `${options.label ?? 'Request'} error (${timeout ? 'timeout' : 'network'}), retry ${attempt}/${this.options.maxRetries} in ${retryDelayMs} ms`,
         );
         lastError = error;
       } finally {
@@ -151,7 +151,7 @@ export class HttpClient {
 
     throw lastError instanceof Error
       ? lastError
-      : new Error('Request gagal setelah beberapa kali percobaan.');
+      : new Error('Request failed after multiple attempts.');
   }
 
   async requestJson<T>(url: string, options: RequestOptions = {}): Promise<T> {
@@ -159,7 +159,7 @@ export class HttpClient {
     try {
       return JSON.parse(text) as T;
     } catch {
-      throw new Error(`Respons ${options.label ?? 'server'} bukan JSON yang valid.`);
+      throw new Error(`Response from ${options.label ?? 'server'} is not valid JSON.`);
     }
   }
 }

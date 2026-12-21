@@ -43,7 +43,7 @@ function snapshotKey(game: GameSnapshot): string {
   });
 }
 
-/** Metadata kualitas sengaja tidak ikut disimpan supaya state tidak berubah tiap run. */
+/** Quality metadata is intentionally omitted so state does not change every run. */
 function stripQuality(game: GameSnapshot): GameSnapshot {
   const { reviewPercent: _p, reviewCount: _c, metacriticScore: _m, ...rest } = game;
   void _p;
@@ -65,7 +65,7 @@ function asRecord(game: GameSnapshot, previous: GameRecord | undefined, now: str
   };
 }
 
-/** Terapkan snapshot baru ke state, deduplikasi notifikasi, dan simpan riwayat. */
+/** Applies a new snapshot, deduplicates notifications, and stores history. */
 export function applySnapshot(
   previous: MonitorState,
   currentGames: GameSnapshot[],
@@ -83,7 +83,7 @@ export function applySnapshot(
   for (const [key, record] of Object.entries(previous.games)) {
     if (currentIds.has(record.appId)) continue;
     const missedRuns = (record.missedRuns ?? 0) + 1;
-    // Jangan simpan game selamanya jika sudah lama tidak muncul di Steam.
+    // Do not keep games forever after they disappear from Steam.
     if (missedRuns <= 100) nextGames[key] = { ...record, missedRuns };
   }
 

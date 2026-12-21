@@ -58,7 +58,7 @@ export class SteamClient {
     };
   }
 
-  /** Sumber utama: featuredcategories; fallback: halaman search specials. */
+  /** Primary source: featuredcategories; fallback: the specials search page. */
   async getDiscountedGames(): Promise<SourceResult> {
     const warnings: string[] = [];
     const cacheTtlMs = this.config.cacheTtlMinutes * 60_000;
@@ -74,12 +74,12 @@ export class SteamClient {
       });
       const games = dedupeGames(parseFeaturedCategories(payload, this.config));
       if (games.length > 0) {
-        this.logger.info(`Steam featuredcategories: ${games.length} game diskon ditemukan.`);
+        this.logger.info(`Steam featuredcategories: ${games.length} discounted game(s) found.`);
         return { games, source: 'featuredcategories', warnings };
       }
-      warnings.push('Steam featuredcategories tidak mengembalikan game diskon yang valid; mencoba halaman search.');
+      warnings.push('Steam featuredcategories returned no valid discounted games; trying the search page.');
     } catch (error) {
-      warnings.push(`Steam featuredcategories gagal: ${error instanceof Error ? error.message : String(error)}`);
+      warnings.push(`Steam featuredcategories failed: ${error instanceof Error ? error.message : String(error)}`);
     }
 
     try {
@@ -91,23 +91,23 @@ export class SteamClient {
       });
       const games = dedupeGames(parseSearchHtml(html, this.config));
       if (games.length > 0) {
-        this.logger.info(`Steam search specials: ${games.length} game diskon ditemukan (fallback).`);
+        this.logger.info(`Steam search specials: ${games.length} discounted game(s) found (fallback).`);
         return { games, source: 'search', warnings };
       }
-      warnings.push('Steam search specials tidak mengandung game diskon yang valid.');
+      warnings.push('Steam search specials contained no valid discounted games.');
     } catch (error) {
-      warnings.push(`Steam search specials gagal: ${error instanceof Error ? error.message : String(error)}`);
+      warnings.push(`Steam search specials failed: ${error instanceof Error ? error.message : String(error)}`);
     }
 
     for (const warning of warnings) this.logger.warn(warning);
-    // Sengaja gagal: jangan kirim notifikasi "diskon berakhir" saat Steam gangguan.
-    throw new Error('Tidak ada data diskon Steam yang valid. Run dibatalkan tanpa notifikasi.');
+    // Fail intentionally so we do not send "discount ended" alerts during a Steam outage.
+    throw new Error('No valid Steam discount data. Run cancelled without notifications.');
   }
 
   /**
-   * Validasi opsional via appdetails untuk memastikan product type = game.
-   * Game yang gagal divalidasi karena jaringan tetap dipertahankan (tidak dihapus),
-   * sedangkan game yang terbukti bukan "game" (mis. DLC) dilewati.
+   * Optional appdetails validation to confirm product type = game.
+   * Games that cannot be validated because of network issues are kept, while products
+   * confirmed not to be games (for example, DLC) are skipped.
    */
   async validateAndEnrich(
     games: GameSnapshot[],
@@ -147,7 +147,7 @@ export class SteamClient {
       }
 
       if (info.status === 'invalid') {
-        this.logger.debug(`Melewati App ID ${game.appId}: bukan product type "game".`);
+        this.logger.debug(`Skipping App ID ${game.appId}: product type is not "game".`);
         continue;
       }
       const enriched = enrichGame(game, info);
@@ -164,7 +164,7 @@ export class SteamClient {
     return { games: output, cache };
   }
 
-  /** Filter kualitas memakai data resmi Steam (appdetails + appreviews). */
+  /** Quality filtering using official Steam data (appdetails + appreviews). */
   filterByQuality(games: GameSnapshot[]): GameSnapshot[] {
     return games.filter((game) => {
       if (
@@ -172,7 +172,7 @@ export class SteamClient {
         game.metacriticScore !== undefined &&
         game.metacriticScore < this.config.minMetacritic
       ) {
-        this.logger.debug(`Ditolak: ${game.name} (metacritic ${game.metacriticScore})`);
+        this.logger.debug(`Rejected: ${game.name} (Metacritic ${game.metacriticScore})`);
         return false;
       }
       if (game.reviewCount === 0 || game.reviewCount === undefined) {
@@ -185,7 +185,7 @@ export class SteamClient {
         game.reviewPercent < this.config.minReviewPercent
       ) {
         this.logger.debug(
-          `Ditolak: ${game.name} (ulasan ${game.reviewPercent}% dari ${game.reviewCount} ulasan)`,
+          `Rejected: ${game.name} (${game.reviewPercent}% positive from ${game.reviewCount} reviews)`,
         );
         return false;
       }
@@ -223,7 +223,7 @@ export class SteamClient {
       }
     } catch (error) {
       this.logger.debug(
-        `appreviews ${appId} gagal: ${error instanceof Error ? error.message : String(error)}`,
+        `appreviews ${appId} failed: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
 
@@ -270,7 +270,7 @@ export class SteamClient {
       };
     } catch (error) {
       this.logger.debug(
-        `Validasi appdetails ${appId} gagal: ${error instanceof Error ? error.message : String(error)}`,
+        `appdetails validation ${appId} failed: ${error instanceof Error ? error.message : String(error)}`,
       );
       return { status: 'unavailable' };
     }
@@ -284,7 +284,7 @@ function enrichGame(game: GameSnapshot, info: AppDetailsInfo): GameSnapshot {
   if (info.reviewCount !== undefined) enriched.reviewCount = info.reviewCount;
   if (info.metacriticScore !== undefined) enriched.metacriticScore = info.metacriticScore;
 
-  // Hanya pakai harga appdetails jika skalanya masuk akal terhadap data storefront.
+  // Only trust appdetails prices when their scale is consistent with the storefront data.
   if (
     info.normalPrice !== undefined &&
     info.currentPrice !== undefined &&

@@ -6,7 +6,7 @@ export function normalizeText(input: string): string {
     .replace(/[^a-z0-9]+/g, ' ');
 }
 
-/** Whitelist dicocokkan kata kunci (bukan exact match), mis. "hades" cocok dengan "Hades II". */
+/** Whitelist entries are matched as keywords, not exact names; "hades" matches "Hades II". */
 export function isWhitelisted(name: string, keywords: string[]): boolean {
   if (keywords.length === 0) return false;
   const normalized = normalizeText(name);

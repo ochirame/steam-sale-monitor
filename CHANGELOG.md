@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - English documentation, community files, issue templates, and a pull request template.
+- English inline comments, logs, error messages, and Discord notification text.
 - Transparent acknowledgement of AI-assisted development and an AI contribution policy.
 
 ## [1.0.0] - 2026-12-21

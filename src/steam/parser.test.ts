@@ -4,7 +4,7 @@ import { parseFeaturedCategories, parseSearchHtml } from './parser';
 const cfg = { countryCode: 'id', language: 'indonesian', currency: 'IDR' };
 
 describe('parseFeaturedCategories', () => {
-  it('menerima hanya item dengan harga IDR yang valid', () => {
+  it('accepts only items with a valid IDR price', () => {
     const payload = {
       specials: {
         items: [
@@ -29,14 +29,14 @@ describe('parseFeaturedCategories', () => {
     expect(games[0].url).toBe('https://store.steampowered.com/app/10/?cc=id&l=indonesian');
   });
 
-  it('mengembalikan array kosong untuk struktur tak dikenal', () => {
+  it('returns an empty array for an unrecognized structure', () => {
     expect(parseFeaturedCategories(null, cfg)).toEqual([]);
-    expect(parseFeaturedCategories({ specials: { items: 'salah' } }, cfg)).toEqual([]);
+    expect(parseFeaturedCategories({ specials: { items: 'invalid' } }, cfg)).toEqual([]);
   });
 });
 
 describe('parseSearchHtml', () => {
-  it('mengurai baris diskon dari halaman specials Steam', () => {
+  it('parses discount rows from the Steam specials page', () => {
     const html = `
       <a href="https://store.steampowered.com/app/730/Game/?snr=1" data-ds-appid="730" class="search_result_row ds_collapse_flag">
         <div class="col search_capsule"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg"></div>

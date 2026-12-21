@@ -16,7 +16,7 @@ function parseRetryAfter(value: string | null): number | null {
   return null;
 }
 
-/** Mengirim langsung ke Discord Incoming Webhook. URL tidak pernah dicetak ke log. */
+/** Sends messages directly to the Discord incoming webhook. The URL is never logged. */
 export class DiscordWebhook {
   constructor(
     private readonly config: AppConfig,
@@ -25,7 +25,7 @@ export class DiscordWebhook {
 
   private assertUrl(): void {
     if (!WEBHOOK_PATTERN.test(this.config.webhookUrl)) {
-      throw new Error('DISCORD_WEBHOOK_URL belum diatur atau tidak valid.');
+      throw new Error('DISCORD_WEBHOOK_URL is not configured or is invalid.');
     }
   }
 
@@ -47,24 +47,24 @@ export class DiscordWebhook {
 
         const retriable = response.status === 429 || response.status >= 500;
         if (!retriable || attempt === this.config.maxRetries) {
-          throw new Error(`Discord webhook menolak pesan (HTTP ${response.status}).`);
+          throw new Error(`Discord webhook rejected the message (HTTP ${response.status}).`);
         }
         const backoff = this.config.retryBaseMs * 2 ** (attempt - 1);
         const delay = Math.min(60_000, parseRetryAfter(response.headers.get('retry-after')) ?? backoff);
-        this.logger.warn(`Discord rate limit/gangguan (HTTP ${response.status}), retry dalam ${delay} ms.`);
+        this.logger.warn(`Discord rate limit or server error (HTTP ${response.status}), retrying in ${delay} ms.`);
         await sleep(delay);
       } catch (error) {
-        if (error instanceof Error && error.message.startsWith('Discord webhook menolak pesan')) {
+        if (error instanceof Error && error.message.startsWith('Discord webhook rejected the message')) {
           throw error;
         }
         const timeout = error instanceof Error && (error.name === 'AbortError' || error.name === 'TimeoutError');
         if (attempt === this.config.maxRetries) {
           throw new Error(
-            `Gagal mengirim notifikasi Discord (${timeout ? 'timeout' : redactSecrets(error, this.config.webhookUrl)}).`,
+            `Failed to send Discord notification (${timeout ? 'timeout' : redactSecrets(error, this.config.webhookUrl)}).`,
           );
         }
         const delay = this.config.retryBaseMs * 2 ** (attempt - 1);
-        this.logger.warn(`Gagal menghubungi Discord (${timeout ? 'timeout' : 'network'}), retry dalam ${delay} ms.`);
+        this.logger.warn(`Failed to reach Discord (${timeout ? 'timeout' : 'network'}), retrying in ${delay} ms.`);
         await sleep(delay);
       } finally {
         clearTimeout(timer);
@@ -79,7 +79,7 @@ export class DiscordWebhook {
     }
   }
 
-  /** Pesan teks polos untuk peringatan gangguan/pemulihan Steam. */
+  /** Plain-text message for Steam outage and recovery alerts. */
   async sendText(content: string): Promise<void> {
     await this.send({ username: 'Steam Sale Monitor', content, embeds: [] });
   }

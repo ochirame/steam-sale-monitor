@@ -18,7 +18,7 @@ const options = (overrides: Partial<DetectionOptions> = {}): DetectionOptions =>
 function game(overrides: Partial<GameSnapshot> = {}): GameSnapshot {
   return {
     appId: 10,
-    name: 'Game Uji',
+    name: 'Test Game',
     normalPrice: 200_000,
     currentPrice: 100_000,
     discountPercent: 50,
@@ -44,19 +44,19 @@ const previousWith = (snapshot: GameSnapshot, overrides: Partial<GameRecord> = {
 });
 
 describe('detectChanges', () => {
-  it('tidak mengirim notifikasi pada run pertama (baseline)', () => {
+  it('sends no notification on the first run (baseline)', () => {
     const events = detectChanges({}, [game()], options({ isBaseline: true }));
     expect(events).toEqual([]);
   });
 
-  it('mendeteksi diskon baru', () => {
+  it('detects a new discount', () => {
     const events = detectChanges({}, [game()], options());
     expect(events).toHaveLength(1);
     expect(events[0].type).toBe('NEW_DISCOUNT');
     expect(events[0].signature).toContain('NEW_DISCOUNT:10:200000:100000:50');
   });
 
-  it('mendeteksi kenaikan dan penurunan persentase diskon', () => {
+  it('detects discount increases and decreases', () => {
     const prev = previousWith(game({ discountPercent: 30, currentPrice: 140_000 }));
     const increased = detectChanges(prev, [game()], options());
     expect(increased.map((event) => event.type)).toEqual(['DISCOUNT_INCREASED']);
@@ -65,25 +65,25 @@ describe('detectChanges', () => {
     expect(decreased.map((event) => event.type)).toEqual(['DISCOUNT_DECREASED']);
   });
 
-  it('mendeteksi perubahan harga walau persentase sama', () => {
+  it('detects a price change with the same discount', () => {
     const prev = previousWith(game({ normalPrice: 250_000, currentPrice: 125_000 }));
     const events = detectChanges(prev, [game()], options());
     expect(events.map((event) => event.type)).toEqual(['PRICE_CHANGED']);
   });
 
-  it('tidak mengirim notifikasi bila harga dan diskon identik', () => {
+  it('sends no notification when price and discount are unchanged', () => {
     const prev = previousWith(game());
-    expect(detectChanges(prev, [game({ name: 'Nama baru saja' })], options())).toEqual([]);
+    expect(detectChanges(prev, [game({ name: 'Updated name' })], options())).toEqual([]);
   });
 
-  it('memfilter diskon minimum, harga minimum, dan harga maksimum', () => {
+  it('filters by minimum discount, minimum price, and maximum price', () => {
     expect(detectChanges({}, [game({ discountPercent: 5 })], options({ minDiscountPercent: 10 }))).toEqual([]);
     expect(detectChanges({}, [game()], options({ maxPriceIdr: 90_000 }))).toEqual([]);
     expect(detectChanges({}, [game()], options({ minPriceIdr: 120_000 }))).toEqual([]);
     expect(detectChanges({}, [game()], options({ minDiscountPercent: 50, maxPriceIdr: 100_000 }))).toHaveLength(1);
   });
 
-  it('mengizinkan game whitelist lolos walau diskon di bawah minimum', () => {
+  it('allows whitelisted games below the minimum discount', () => {
     const discounted = game({ name: 'Hades II', discountPercent: 5, currentPrice: 190_000 });
     expect(detectChanges({}, [discounted], options({ minDiscountPercent: 20 }))).toEqual([]);
     expect(
@@ -91,7 +91,7 @@ describe('detectChanges', () => {
     ).toHaveLength(1);
   });
 
-  it('mendeteksi diskon berakhir setelah dua kali tidak muncul', () => {
+  it('detects an ended discount after two missed runs', () => {
     const prev = previousWith(game(), { missedRuns: 0 });
     expect(detectChanges(prev, [], options())).toEqual([]);
 
@@ -102,18 +102,18 @@ describe('detectChanges', () => {
     expect(events[0].game.currentPrice).toBe(200_000);
   });
 
-  it('tidak mengirim notifikasi berakhir saat sumber sedang kurang lengkap', () => {
+  it('does not send an ended alert when the source looks incomplete', () => {
     const prev = previousWith(game(), { missedRuns: 1 });
     expect(detectChanges(prev, [], options({ skipEndedDetection: true }))).toEqual([]);
   });
 
-  it('menganggap game muncul kembali sebagai diskon baru', () => {
+  it('treats a returning game as a new discount', () => {
     const prev = previousWith(game(), { missedRuns: 1 });
     expect(detectChanges(prev, [game()], options()).map((event) => event.type)).toEqual(['NEW_DISCOUNT']);
   });
 });
 
-describe('applySnapshot (dedup notifikasi)', () => {
+describe('applySnapshot (notification deduplication)', () => {
   const trackerOptions = {
     now: '2026-01-01T00:00:00.000Z',
     minDiscountPercent: 1,
@@ -132,7 +132,7 @@ describe('applySnapshot (dedup notifikasi)', () => {
     games: { [String(snapshot.appId)]: record(snapshot) },
   });
 
-  it('tidak mengirim ulang notifikasi untuk kondisi yang sama', () => {
+  it('does not resend a notification for the same condition', () => {
     const initial = stateWith(game({ discountPercent: 30, currentPrice: 140_000 }));
     const first = applySnapshot(initial, [game()], trackerOptions);
     expect(first.events.map((event) => event.type)).toEqual(['DISCOUNT_INCREASED']);
@@ -142,7 +142,7 @@ describe('applySnapshot (dedup notifikasi)', () => {
     expect(second.state.notifications.history).toHaveLength(1);
   });
 
-  it('mengirim ulang setelah diskon berakhir lalu dimulai lagi', () => {
+  it('resends after a discount ends and starts again', () => {
     const discounted = applySnapshot(createInitialState(), [game()], {
       ...trackerOptions,
       isBaseline: false,
@@ -157,7 +157,7 @@ describe('applySnapshot (dedup notifikasi)', () => {
     expect(again.events.map((event) => event.type)).toEqual(['NEW_DISCOUNT']);
   });
 
-  it('menyimpan riwayat dan membatasi jumlah entri', () => {
+  it('stores history and limits the number of entries', () => {
     const initial = stateWith(game({ discountPercent: 30, currentPrice: 140_000 }));
     const result = applySnapshot(initial, [game()], { ...trackerOptions, maxHistoryEntries: 1 });
     expect(result.state.notifications.history).toHaveLength(1);

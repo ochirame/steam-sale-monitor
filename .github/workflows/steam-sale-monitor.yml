@@ -2,7 +2,7 @@ name: Steam Sale Monitor
 
 on:
   schedule:
-    # Setiap 30 menit (waktu UTC). GitHub Actions menjalankan cron pada branch default.
+    # Every 30 minutes (UTC). GitHub Actions runs cron on the default branch.
     - cron: '*/30 * * * *'
   workflow_dispatch:
 
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   monitor:
-    name: Cek diskon Steam & kirim ke Discord
+    name: Check Steam discounts and send to Discord
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -35,7 +35,7 @@ jobs:
       - name: Build TypeScript
         run: npm run build
 
-      - name: Jalankan monitoring
+      - name: Run monitor
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           MIN_DISCOUNT_PERCENT: ${{ secrets.MIN_DISCOUNT_PERCENT }}
@@ -50,10 +50,10 @@ jobs:
           ALLOW_UNRATED: ${{ vars.ALLOW_UNRATED }}
         run: npm run monitor
 
-      - name: Simpan perubahan state.json
+      - name: Commit state.json changes
         run: |
           if git diff --quiet -- state.json; then
-            echo "Tidak ada perubahan state.json"
+            echo "No state.json changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"

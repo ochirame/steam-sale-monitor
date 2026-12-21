@@ -1,4 +1,4 @@
-/** Ambil nilai Rupiah bulat dari string harga Steam, mis. "Rp&nbsp;199.000". */
+/** Parse a whole Rupiah value from a Steam price string, e.g. "Rp&nbsp;199.000". */
 export function parsePriceIdr(input: unknown): number | null {
   if (typeof input === 'number') {
     return Number.isFinite(input) && input >= 0 ? Math.round(input) : null;
@@ -13,7 +13,7 @@ export function parsePriceIdr(input: unknown): number | null {
   const match = decoded.match(/Rp\.?\s*([\d.,]+)/i) ?? decoded.match(/([\d.,]+)/);
   if (!match) return null;
 
-  // Steam memakai titik sebagai pemisah ribuan untuk IDR.
+  // Steam uses a dot as the thousands separator for IDR.
   const normalized = match[1].replace(/\./g, '').replace(/,/g, '');
   if (!/^\d+$/.test(normalized)) return null;
 

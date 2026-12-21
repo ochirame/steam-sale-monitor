@@ -8,9 +8,9 @@ export interface DetectionOptions {
   maxPriceIdr: number;
   whitelistKeywords: string[];
   missedRunsBeforeEnded: number;
-  /** Run pertama (state kosong) hanya membuat baseline, tidak mengirim notifikasi. */
+  /** The first run (empty state) only creates a baseline and sends no notifications. */
   isBaseline: boolean;
-  /** Saat data Steam mencurigakan, jangan kirim notifikasi diskon berakhir. */
+  /** Do not report ended discounts when the Steam data looks suspicious. */
   skipEndedDetection: boolean;
 }
 
@@ -21,7 +21,7 @@ export function qualifiesForNotification(
     'minDiscountPercent' | 'minPriceIdr' | 'maxPriceIdr' | 'whitelistKeywords'
   >,
 ): boolean {
-  // Game yang masuk whitelist boleh lolos walau diskonnya di bawah minimum global.
+  // Whitelisted games bypass the global minimum discount.
   const minDiscount = isWhitelisted(game.name, options.whitelistKeywords)
     ? 0
     : options.minDiscountPercent;
@@ -45,7 +45,7 @@ function endedSnapshot(previous: GameSnapshot): GameSnapshot {
   return { ...previous, currentPrice: previous.normalPrice, discountPercent: 0 };
 }
 
-/** Membandingkan snapshot terbaru dengan state sebelumnya berdasarkan App ID. */
+/** Compares the latest snapshot with the previous state using App ID as the key. */
 export function detectChanges(
   previousGames: Record<string, GameRecord>,
   currentGames: GameSnapshot[],
@@ -67,7 +67,7 @@ export function detectChanges(
     }
 
     if (previous.missedRuns > 0 && qualifiesForNotification(game, options)) {
-      // Game hilang beberapa run lalu muncul lagi: perlakukan sebagai diskon baru.
+      // A game disappeared for several runs and returned: treat it as a new discount.
       events.push({ appId: game.appId, type: 'NEW_DISCOUNT', game, signature: eventSignature('NEW_DISCOUNT', game) });
       continue;
     }

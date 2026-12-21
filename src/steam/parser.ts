@@ -22,8 +22,8 @@ export function buildSteamAppUrl(appId: number, countryCode: string, language: s
 }
 
 /**
- * Endpoint storefront bukan API stabil: semua field divalidasi sebelum dipakai.
- * Item tanpa harga IDR yang valid dibuang, bukan dianggap harga 0.
+ * Storefront endpoints are not a stable API: validate every field before use.
+ * Items without a valid IDR price are discarded, not treated as zero.
  */
 export function parseFeaturedCategories(
   payload: unknown,
@@ -64,7 +64,7 @@ export function parseFeaturedCategories(
   return games;
 }
 
-/** Parser ringan untuk HTML halaman /search/?specials=1 (tanpa library pihak ketiga). */
+/** Lightweight parser for the /search/?specials=1 HTML page (no third-party library). */
 export function parseSearchHtml(
   html: string,
   config: { countryCode: string; language: string; currency: string },

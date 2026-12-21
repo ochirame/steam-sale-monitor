@@ -6,7 +6,7 @@ export type NotificationType =
   | 'DISCOUNT_ENDED'
   | 'DAILY_SUMMARY';
 
-/** Data harga/diskon satu game hasil pembacaan Steam Store. */
+/** Price and discount data for one game read from the Steam Store. */
 export interface GameSnapshot {
   appId: number;
   name: string;
@@ -16,7 +16,7 @@ export interface GameSnapshot {
   discountPercent: number;
   currency: string;
   url: string;
-  /** Metadata kualitas (tidak disimpan di state, hanya dipakai filter/embed). */
+  /** Quality metadata; used for filtering and embeds, not persisted in state. */
   reviewPercent?: number;
   reviewCount?: number;
   metacriticScore?: number;
@@ -28,7 +28,7 @@ export interface QualityInfo {
   metacriticScore?: number;
 }
 
-/** Data game yang disimpan di state.json. */
+/** Game data persisted in state.json. */
 export interface GameRecord extends GameSnapshot {
   firstSeenAt: string;
   lastSeenAt: string;
@@ -56,12 +56,12 @@ export interface MonitorState {
   lastRunAt?: string;
   games: Record<string, GameRecord>;
   notifications: {
-    /** Signature terakhir yang sudah dinotifikasi per App ID (dedup). */
+    /** Last notified signature per App ID, used for deduplication. */
     lastNotified: Record<string, string>;
     history: PriceHistoryEntry[];
   };
   dailySummary?: {
-    /** Tanggal WIB (YYYY-MM-DD) summaries terakhir dikirim. */
+    /** WIB date (YYYY-MM-DD) of the last daily summary. */
     lastDate?: string;
   };
   health?: {

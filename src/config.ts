@@ -44,11 +44,11 @@ function readInt(
   if (raw === undefined || raw.trim() === '') return fallback;
   const value = Number(raw);
   if (!Number.isFinite(value)) {
-    throw new Error(`Konfigurasi ${key} harus berupa angka.`);
+    throw new Error(`Configuration ${key} must be a number.`);
   }
   const rounded = Math.round(value);
   if (rounded < min || rounded > max) {
-    throw new Error(`Konfigurasi ${key} harus antara ${min} dan ${max}.`);
+    throw new Error(`Configuration ${key} must be between ${min} and ${max}.`);
   }
   return rounded;
 }
@@ -67,7 +67,7 @@ function readBool(env: NodeJS.ProcessEnv, key: string, fallback: boolean): boole
   const normalized = raw.trim().toLowerCase();
   if (['1', 'true', 'yes', 'y', 'on'].includes(normalized)) return true;
   if (['0', 'false', 'no', 'n', 'off'].includes(normalized)) return false;
-  throw new Error(`Konfigurasi ${key} harus true atau false.`);
+  throw new Error(`Configuration ${key} must be true or false.`);
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -115,7 +115,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     config.maxPriceIdr > 0 &&
     config.minPriceIdr > config.maxPriceIdr
   ) {
-    throw new Error('MIN_PRICE_IDR tidak boleh lebih besar dari MAX_PRICE_IDR.');
+    throw new Error('MIN_PRICE_IDR must not be greater than MAX_PRICE_IDR.');
   }
   return config;
 }

@@ -29,11 +29,11 @@ export interface DiscordMessage {
 const EMBEDS_PER_MESSAGE = 5;
 
 export const NOTIFICATION_LABELS: Record<ChangeEvent['type'], string> = {
-  NEW_DISCOUNT: 'Diskon baru',
-  DISCOUNT_INCREASED: 'Diskon meningkat',
-  DISCOUNT_DECREASED: 'Diskon menurun',
-  PRICE_CHANGED: 'Harga berubah',
-  DISCOUNT_ENDED: 'Diskon berakhir',
+  NEW_DISCOUNT: 'New discount',
+  DISCOUNT_INCREASED: 'Discount increased',
+  DISCOUNT_DECREASED: 'Discount decreased',
+  PRICE_CHANGED: 'Price changed',
+  DISCOUNT_ENDED: 'Discount ended',
 };
 
 const COLORS: Record<ChangeEvent['type'], number> = {
@@ -64,10 +64,10 @@ function regionLabel(config: AppConfig): string {
 
 function priceFields(game: GameSnapshot, region: string): DiscordEmbed['fields'] {
   return [
-    { name: 'Regional harga', value: region, inline: true },
-    { name: 'Harga normal', value: formatIDR(game.normalPrice), inline: true },
-    { name: 'Harga sekarang', value: formatIDR(game.currentPrice), inline: true },
-    { name: 'Persentase diskon', value: `${game.discountPercent}%`, inline: true },
+    { name: 'Price region', value: region, inline: true },
+    { name: 'Original price', value: formatIDR(game.normalPrice), inline: true },
+    { name: 'Current price', value: formatIDR(game.currentPrice), inline: true },
+    { name: 'Discount percentage', value: `${game.discountPercent}%`, inline: true },
     { name: 'App ID', value: String(game.appId), inline: true },
   ];
 }
@@ -79,31 +79,31 @@ function buildNotificationEmbed(
 ): DiscordEmbed {
   const game = event.game;
   const fields: NonNullable<DiscordEmbed['fields']> = [
-    { name: 'Jenis notifikasi', value: NOTIFICATION_LABELS[event.type], inline: true },
+    { name: 'Notification type', value: NOTIFICATION_LABELS[event.type], inline: true },
     ...(priceFields(game, regionLabel(config)) ?? []),
   ];
 
   if (event.previous && event.type !== 'DISCOUNT_ENDED') {
     fields.push({
-      name: 'Perubahan diskon',
+      name: 'Discount change',
       value: `${event.previous.discountPercent}% → ${game.discountPercent}% | ${formatIDR(event.previous.currentPrice)} → ${formatIDR(game.currentPrice)}`,
       inline: false,
     });
   }
   if (event.type === 'DISCOUNT_ENDED') {
-    fields.push({ name: 'Kembali ke harga normal', value: formatIDR(game.normalPrice), inline: true });
+    fields.push({ name: 'Back to original price', value: formatIDR(game.normalPrice), inline: true });
   }
 
   const reviewText = [
     game.metacriticScore !== undefined ? `Metacritic **${game.metacriticScore}**` : undefined,
     game.reviewPercent !== undefined
-      ? `**${game.reviewPercent}% positif** dari ${(game.reviewCount ?? 0).toLocaleString('id-ID')} ulasan`
+      ? `**${game.reviewPercent}% positive** from ${(game.reviewCount ?? 0).toLocaleString('id-ID')} reviews`
       : game.reviewCount
-        ? `${game.reviewCount.toLocaleString('id-ID')} ulasan Steam`
+        ? `${game.reviewCount.toLocaleString('id-ID')} Steam reviews`
         : undefined,
   ].filter(Boolean);
   if (reviewText.length > 0) {
-    fields.push({ name: 'Kualitas (Steam)', value: reviewText.join(' • '), inline: false });
+    fields.push({ name: 'Quality (Steam)', value: reviewText.join(' • '), inline: false });
   }
 
   const embed: DiscordEmbed = {
@@ -112,7 +112,7 @@ function buildNotificationEmbed(
     color: COLORS[event.type],
     timestamp,
     fields,
-    footer: { text: 'Steam Sale Monitor • Sumber: Steam Store resmi' },
+    footer: { text: 'Steam Sale Monitor • Source: official Steam Store' },
   };
   if (isSafeSteamImage(game.imageUrl)) embed.thumbnail = { url: game.imageUrl };
   return embed;
@@ -126,7 +126,7 @@ function shouldPing(event: ChangeEvent, config: AppConfig): boolean {
   );
 }
 
-/** Kirim maksimal 5 embed per pesan, dengan header di pesan pertama. */
+/** Send at most five embeds per message, with a header on the first message. */
 export function buildNotificationMessages(
   events: ChangeEvent[],
   config: AppConfig,
@@ -156,7 +156,7 @@ export function buildNotificationMessages(
         },
       ];
     }
-    if (offset === 0) message.content = '🎮 **Diskon game Steam baru!**';
+    if (offset === 0) message.content = '🎮 **New Steam game discounts!**';
     if (batch.some((event) => shouldPing(event, config))) {
       message.content = `<@&${config.discordRoleId}> ${message.content ?? ''}`.trim();
       message.allowed_mentions = { roles: [config.discordRoleId] };
@@ -166,7 +166,7 @@ export function buildNotificationMessages(
   return messages;
 }
 
-/** Pembungkus untuk satu event (dipakai test/kebutuhan single message). */
+/** Wrapper for a single event, used by tests and single-message callers. */
 export function buildNotificationMessage(
   event: ChangeEvent,
   config: AppConfig,
@@ -192,35 +192,35 @@ export function buildDailySummaryMessage(
   const lines = data.topDeals.slice(0, 5).map((game, index) => {
     const url = safeSteamUrl(game.url);
     const name = url ? `[${truncate(game.name, 80)}](${url})` : truncate(game.name, 80);
-    return `${index + 1}. ${name} — **${game.discountPercent}%** — ${formatIDR(game.currentPrice)} (dari ${formatIDR(game.normalPrice)})`;
+    return `${index + 1}. ${name} — **${game.discountPercent}%** — ${formatIDR(game.currentPrice)} (from ${formatIDR(game.normalPrice)})`;
   });
 
   const embed: DiscordEmbed = {
-    title: `Ringkasan harian Steam Sale — ${data.dateWib} (WIB)`,
+    title: `Steam Sale Daily Summary — ${data.dateWib} (WIB)`,
     description:
       lines.length > 0
         ? truncate(lines.join('\n'), 4000)
-        : 'Tidak ada diskon yang memenuhi filter saat ini.',
+        : 'No discounts currently match the configured filters.',
     color: 0xf1c40f,
     timestamp,
     fields: [
-      { name: 'Game diskon dipantau', value: String(data.totalDiscounted), inline: true },
-      { name: 'Total game di state', value: String(data.totalTracked), inline: true },
+      { name: 'Discounted games tracked', value: String(data.totalDiscounted), inline: true },
+      { name: 'Total games in state', value: String(data.totalTracked), inline: true },
       {
-        name: 'Perubahan 24 jam terakhir',
+        name: 'Changes in the last 24 hours',
         value: [
-          `Diskon baru: ${data.counts.NEW_DISCOUNT}`,
-          `Diskon meningkat: ${data.counts.DISCOUNT_INCREASED}`,
-          `Diskon menurun: ${data.counts.DISCOUNT_DECREASED}`,
-          `Harga berubah: ${data.counts.PRICE_CHANGED}`,
-          `Diskon berakhir: ${data.counts.DISCOUNT_ENDED}`,
+          `New discounts: ${data.counts.NEW_DISCOUNT}`,
+          `Increased discounts: ${data.counts.DISCOUNT_INCREASED}`,
+          `Decreased discounts: ${data.counts.DISCOUNT_DECREASED}`,
+          `Price changes: ${data.counts.PRICE_CHANGED}`,
+          `Ended discounts: ${data.counts.DISCOUNT_ENDED}`,
         ].join('\n'),
         inline: false,
       },
-      { name: 'Sumber', value: `Steam Store (${data.source})`, inline: true },
-      { name: 'Regional', value: 'Indonesia (IDR)', inline: true },
+      { name: 'Source', value: `Steam Store (${data.source})`, inline: true },
+      { name: 'Region', value: 'Indonesia (IDR)', inline: true },
     ],
-    footer: { text: `Steam Sale Monitor • dikirim sekali sehari pukul ${String(summaryHour).padStart(2, '0')}.00 WIB` },
+    footer: { text: `Steam Sale Monitor • sent daily at ${String(summaryHour).padStart(2, '0')}.00 WIB` },
   };
 
   return { username: 'Steam Sale Monitor', embeds: [embed] };
