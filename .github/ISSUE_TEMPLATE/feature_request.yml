@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest an improvement that keeps the project focused on Steam and Discord.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project intentionally uses official Steam Store data and Discord webhooks only. Proposals involving other stores, aggregators, or notification platforms are likely to be declined.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem would this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Mention other approaches you considered.
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This uses only official Steam Store endpoints.
+          required: true
+        - label: This uses only Discord incoming webhooks for notifications.
+          required: true

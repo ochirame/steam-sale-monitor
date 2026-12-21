@@ -5,104 +5,88 @@
 [![Source](https://img.shields.io/badge/source-Steam%20Store-1a9fff)](https://store.steampowered.com/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Pemantau diskon game **Steam Store resmi** untuk region **Indonesia** (IDR, bahasa Indonesian) yang mengirim notifikasi langsung ke **Discord Incoming Webhook** lewat GitHub Actions.
+A lightweight monitor for **official Steam Store discounts** in Indonesia (IDR, Indonesian locale). It sends notifications directly to a **Discord incoming webhook** through GitHub Actions.
 
-Fork repo ini, isi satu webhook, dan biarkan bot-nya jalan tiap 30 menit. Cocok untuk pemakaian pribadi, tapi cukup rapi untuk dipakai siapa saja.
+Fork the repository, add a webhook URL, and let it run every 30 minutes. It works well for personal use without giving up maintainability.
 
----
+## Contents
 
-## Daftar isi
+- [Why this project](#why-this-project)
+- [Data sources](#data-sources)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Fork and use it](#fork-and-use-it)
+- [Local development](#local-development)
+- [Configuration](#configuration)
+- [Reliability and security](#reliability-and-security)
+- [Architecture](#architecture)
+- [Tests](#tests)
+- [Non-goals](#non-goals)
+- [Community files](#community-files)
+- [AI-assisted development](#ai-assisted-development)
+- [Acknowledgements](#acknowledgements)
+- [Contributing](#contributing)
+- [License](#license)
 
-- [Kenapa proyek ini](#kenapa-proyek-ini)
-- [Sumber data](#sumber-data)
-- [Fitur](#fitur)
-- [Cara kerja & jenis notifikasi](#cara-kerja--jenis-notifikasi)
-- [Fork & pakai sendiri](#fork--pakai-sendiri)
-- [Instalasi lokal](#instalasi-lokal)
-- [Konfigurasi lengkap](#konfigurasi-lengkap)
-- [Ketahanan & keamanan](#ketahanan--keamanan)
-- [Arsitektur](#arsitektur)
-- [Unit test](#unit-test)
-- [Bukan fitur](#bukan-fitur)
-- [Kontribusi](#kontribusi)
-- [Lisensi](#lisensi)
+## Why this project
 
----
+- **Official data only.** No SteamDB, IsThereAnyDeal, CheapShark, Epic Games, or other aggregators.
+- **No notification spam.** Alerts are sent only when a price or discount actually changes and the signature has not been notified before.
+- **Fork-friendly.** Credentials stay in GitHub Secrets; `.env.example` contains no real credentials.
+- **State-based.** Deduplication and history live in `state.json`, which the workflow commits automatically.
+- **Configurable without code changes.** Discount thresholds, price ranges, whitelist, role mentions, and review filters are all environment-driven.
 
-## Kenapa proyek ini
+> Steam storefront endpoints are not a stable public API. The client validates responses, applies timeouts and exponential backoff, handles HTTP 429 with `Retry-After`, rate-limits requests, and caches responses.
 
-- **100% Steam Store resmi.** Tidak ada SteamDB, IsThereAnyDeal, CheapShark, Epic, atau agregator lain.
-- **Anti-spam.** Notifikasi hanya dikirim kalau harga/diskon benar-benar berubah dan signature belum pernah dikirim.
-- **Aman untuk di-fork.** Kredensial hanya lewat GitHub Secrets; `.env.example` tidak berisi kredensial nyata.
-- **State-based.** Riwayat dan deduplikasi disimpan di `state.json` dan di-commit otomatis oleh workflow.
-- **Personal, tapi rapi.** Filter diskon, rentang harga, whitelist, ping role, dan filter kualitas bisa diatur lewat Secrets/Variables tanpa mengubah kode.
+## Data sources
 
-> Endpoint storefront Steam **bukan API dengan jaminan stabilitas**. Klien sudah melakukan validasi struktur, timeout, retry exponential backoff, penanganan HTTP 429 + `Retry-After`, rate limiting, dan caching.
+All requests go to `store.steampowered.com`.
 
-## Sumber data
-
-Semua permintaan ditujukan ke server resmi Steam:
-
-| Endpoint | Fungsi |
+| Endpoint | Purpose |
 | --- | --- |
-| `GET /api/featuredcategories/?cc=id&l=indonesian` | Sumber utama daftar game diskon |
-| `GET /search/?specials=1&cc=id` | Fallback saat endpoint utama kosong/gagal |
-| `GET /api/appdetails/?appids={APPID}&cc=id&l=indonesian` | Validasi `type: game` (bukan DLC/bundle), nama, gambar, Metacritic, jumlah ulasan |
-| `GET /appreviews/{APPID}?json=1` | Persentase ulasan positif; **hanya dipanggil saat filter ulasan aktif** |
+| `GET /api/featuredcategories/?cc=id&l=indonesian` | Primary discounted-games list |
+| `GET /search/?specials=1&cc=id` | Fallback when the primary endpoint is empty or unavailable |
+| `GET /api/appdetails/?appids={APPID}&cc=id&l=indonesian` | Validates `type: game`, plus name, image, Metacritic score, and review count |
+| `GET /appreviews/{APPID}?json=1` | Positive review percentage; only called when review filtering is enabled |
 
-Domain yang dipakai: `store.steampowered.com`. Tidak ada request ke domain pihak ketiga.
+## Features
 
-## Fitur
+- Collects game name, App ID, image, original price, current price, discount percentage, and official Steam URL.
+- Detects new discounts, increased or decreased discounts, price changes, and ended discounts.
+- Deduplicates alerts using App ID plus a price/discount signature.
+- Stores history in `state.json` and commits state changes through GitHub Actions.
+- Filters by minimum discount, minimum and maximum IDR price, review score, review count, and Metacritic score.
+- Supports a keyword whitelist: matching games bypass the global discount threshold and trigger a role mention.
+- Sends up to five Discord embeds per message with a group header and Steam buttons.
+- Sends a daily summary once per day at a configurable hour in WIB (UTC+7).
+- Warns when Steam fails for three consecutive runs and notifies when it recovers.
+- Validates JSON, skips invalid prices, and cancels a run entirely when the Steam data looks unreliable.
 
-- Ambil **nama, App ID, gambar, harga normal, harga diskon, persentase diskon, URL resmi Steam**.
-- Deteksi:
-  - diskon baru,
-  - diskon naik / turun,
-  - perubahan harga walau persentase sama,
-  - diskon berakhir (setelah 2 run tidak muncul),
-  - perubahan yang sudah pernah dinotifikasi **tidak dikirim ulang**.
-- Simpan riwayat dan state antarrun di `state.json` (commit otomatis).
-- Filter:
-  - diskon minimum,
-  - harga diskon minimum & maksimum (Rupiah),
-  - persentase ulasan positif minimum + jumlah ulasan minimum,
-  - skor Metacritic minimum,
-  - whitelist kata kunci (boleh lolos walau diskon kecil).
-- Discord:
-  - Embed dengan thumbnail, harga normal, harga sekarang, persentase, regional, jenis notifikasi, dan tombol ke Steam,
-  - maksimal **5 embed per pesan** dengan header grup,
-  - ping role otomatis untuk diskon besar atau game whitelist,
-  - ringkasan harian sekali sehari pukul 09.00 WIB.
-- Ketahanan:
-  - timeout, retry backoff, HTTP 429/`Retry-After`, rate limit, cache, validasi JSON,
-  - peringatan kalau Steam gagal 3 siklus berturut-turut + notifikasi saat pulih,
-  - run dibatalkan total kalau data mencurigakan (tidak ada notifikasi palsu).
+## How it works
 
-## Cara kerja & jenis notifikasi
+1. Read `state.json`.
+2. Fetch and validate discounted games from Steam.
+3. Validate up to 25 App IDs through `appdetails` (cached for 12 hours).
+4. Compare the latest snapshot with the previous state using App ID as the unique key.
+5. Send only new events, then write `state.json` if anything changed.
 
-1. Baca `state.json`.
-2. Ambil dan validasi data diskon Steam.
-3. Validasi `appdetails` maksimal 25 App ID per run (di-cache 12 jam).
-4. Bandingkan snapshot terbaru dengan state sebelumnya memakai **App ID** sebagai identitas unik.
-5. Kirim hanya event baru, lalu tulis `state.json` kalau ada perubahan.
-
-| Jenis | Trigger |
+| Event | Trigger |
 | --- | --- |
-| `Diskon baru` | App ID belum pernah ada / baru kembali diskon |
-| `Diskon meningkat` | Persentase diskon naik |
-| `Diskon menurun` | Persentase diskon turun |
-| `Harga berubah` | Harga berubah tapi persentase sama |
-| `Diskon berakhir` | Game tidak muncul 2 run berturut-turut |
-| `Ringkasan harian` | Sekali sehari lewat jam yang dikonfigurasi (WIB) |
-| `Peringatan Steam` | Gagal 3 siklus berturut-turut / saat pulih |
+| New discount | App ID is new or has returned to a discounted state |
+| Discount increased | Discount percentage went up |
+| Discount decreased | Discount percentage went down |
+| Price changed | Price changed but the percentage stayed the same |
+| Discount ended | Game was absent for two consecutive runs |
+| Daily summary | Once per day at the configured WIB hour |
+| Health alert | Three consecutive Steam failures, or recovery |
 
-**Run pertama adalah baseline**: tidak mengirim notifikasi massal untuk semua diskon yang sudah berjalan.
+The first run is a **baseline** and does not send notifications for discounts that were already active.
 
-## Fork & pakai sendiri
+## Fork and use it
 
-### 1. Fork atau clone
+### 1. Fork and clone
 
-Klik **Fork** di GitHub, lalu clone hasil fork kamu:
+Click **Fork**, then clone your copy:
 
 ```bash
 git clone https://github.com/<USER>/steam-sale-monitor.git
@@ -110,9 +94,9 @@ cd steam-sale-monitor
 npm ci
 ```
 
-### 2. Mulai dari state bersih (opsional tapi disarankan)
+### 2. Reset the state (recommended)
 
-`state.json` dari repo asli berisi baseline hasil run. Kalau kamu mau baseline kamu sendiri saja, kembalikan isinya menjadi:
+The upstream `state.json` contains a baseline from the original repository. To start with your own baseline, replace it with:
 
 ```json
 {
@@ -131,7 +115,7 @@ npm ci
 }
 ```
 
-Lalu commit:
+Then commit it:
 
 ```bash
 git add state.json
@@ -139,107 +123,102 @@ git commit -m "chore: reset state for fork"
 git push
 ```
 
-### 3. Isi GitHub Secrets
+### 3. Add GitHub Secrets
 
-Buka **Settings → Secrets and variables → Actions → Secrets → New repository secret**:
+Go to **Settings → Secrets and variables → Actions → Secrets → New repository secret**.
 
-| Secret | Wajib | Contoh | Keterangan |
+| Secret | Required | Example | Description |
 | --- | --- | --- | --- |
-| `DISCORD_WEBHOOK_URL` | **Ya** | `https://discord.com/api/webhooks/...` | Webhook Discord tujuan |
-| `MIN_DISCOUNT_PERCENT` | Tidak | `20` | Diskon minimum. Kosong = `1` |
-| `MAX_PRICE_IDR` | Tidak | `150000` | Harga diskon maksimum. `0` = tanpa batas |
+| `DISCORD_WEBHOOK_URL` | Yes | `https://discord.com/api/webhooks/...` | Discord webhook destination |
+| `MIN_DISCOUNT_PERCENT` | No | `20` | Minimum discount. Defaults to `1` when empty |
+| `MAX_PRICE_IDR` | No | `150000` | Maximum discounted price. `0` means no limit |
 
-### 4. Isi GitHub Variables (opsional)
+### 4. Add repository variables (optional)
 
-Buka **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+Go to **Settings → Secrets and variables → Actions → Variables → New repository variable**.
 
-| Variable | Default | Fungsi |
+| Variable | Default | Description |
 | --- | --- | --- |
-| `MIN_PRICE_IDR` | `0` | Harga diskon minimum |
-| `WHITELIST_KEYWORDS` | kosong | Kata kunci incaran, pisahkan koma, mis. `hades,elden ring` |
-| `PING_DISCOUNT_PERCENT` | `80` | Ping role jika diskon ≥ angka ini. `0` = nonaktif |
-| `ROLE_ID_DISCOUNT` | kosong | ID role Discord yang di-mention |
-| `MIN_REVIEW_PERCENT` | `0` | Ulasan positif minimum. `0` = nonaktif |
-| `MIN_REVIEW_COUNT` | `20000` | Persentase ulasan dinilai jika total ulasan ≥ angka ini |
-| `MIN_METACRITIC` | `0` | Skor Metacritic minimum. `0` = nonaktif |
-| `ALLOW_UNRATED` | `true` | Izinkan game tanpa data ulasan |
+| `MIN_PRICE_IDR` | `0` | Minimum discounted price |
+| `WHITELIST_KEYWORDS` | empty | Comma-separated keywords, e.g. `hades,elden ring` |
+| `PING_DISCOUNT_PERCENT` | `80` | Mention the role at or above this discount. `0` disables it |
+| `ROLE_ID_DISCOUNT` | empty | Discord role ID to mention |
+| `MIN_REVIEW_PERCENT` | `0` | Minimum positive review percentage. `0` disables it |
+| `MIN_REVIEW_COUNT` | `20000` | Evaluate the review percentage only at or above this review count |
+| `MIN_METACRITIC` | `0` | Minimum Metacritic score. `0` disables it |
+| `ALLOW_UNRATED` | `true` | Allow games without review data |
 
-Semua variable bisa dikosongkan; aplikasi memakai default di atas.
+Empty variables use the defaults above.
 
-### 5. Aktifkan & jalankan workflow
+### 5. Enable and run the workflow
 
-1. Buka tab **Actions**, klik **Enable workflows** bila diminta.
-2. Cek **Settings → Actions → General → Workflow permissions → Read and write permissions** agar commit `state.json` bisa jalan.
-3. Tes manual: **Actions → Steam Sale Monitor → Run workflow**.
-4. Jadwal berjalan tiap 30 menit. **Cron GitHub Actions memakai UTC** dan hanya jalan di branch default.
+1. Open the **Actions** tab and enable workflows if prompted.
+2. Under **Settings → Actions → General → Workflow permissions**, select **Read and write permissions** so the state commit can be pushed.
+3. Test manually with **Actions → Steam Sale Monitor → Run workflow**.
+4. The schedule runs every 30 minutes. GitHub Actions cron uses **UTC** and only runs on the default branch.
 
-Workflow sudah memiliki `permissions: contents: write` dan `concurrency` agar dua run tidak bentrok.
+The workflow declares `permissions: contents: write` and uses a concurrency group to prevent overlapping runs.
 
-## Instalasi lokal
+## Local development
 
-Butuh Node.js **18.17+** (disarankan 20 LTS).
+Node.js **18.17+** is required; Node.js 20 LTS is recommended.
 
 ```bash
 npm ci
 cp .env.example .env
-# isi DISCORD_WEBHOOK_URL di .env
+# Set DISCORD_WEBHOOK_URL in .env
 npm run build
 npm run monitor
 ```
 
-Mode pengembangan:
+Other useful commands:
 
 ```bash
-npm run dev        # jalan sekali
-npm run dev:loop   # tiap MONITOR_INTERVAL_MINUTES menit
+npm run dev        # run once from TypeScript
+npm run dev:loop   # run every MONITOR_INTERVAL_MINUTES minutes
+npm run check      # typecheck + unit tests + build
 ```
 
-Pengecekan penuh:
+### Creating a Discord webhook
 
-```bash
-npm run check      # typecheck + unit test + build
-```
+1. In Discord, open **Server Settings → Integrations → Webhooks → New Webhook**.
+2. Name it, select a channel, and copy the webhook URL.
+3. Store it as the `DISCORD_WEBHOOK_URL` secret on GitHub, or in `.env` for local use.
+4. Never commit the webhook URL. The logger redacts it from logs and error messages.
 
-### Membuat Discord Webhook
+Expected format: `https://discord.com/api/webhooks/<id>/<token>`.
 
-1. Discord → **Server Settings** → **Integrations** → **Webhooks** → **New Webhook**.
-2. Beri nama, pilih channel, klik **Copy Webhook URL**.
-3. Simpan sebagai Secret `DISCORD_WEBHOOK_URL` (GitHub) atau di `.env` (lokal).
-4. Jangan commit URL webhook. Logger sudah menyaringnya dari log dan pesan error.
+To mention a role, right-click the role in Discord, choose **Copy Role ID**, and set `ROLE_ID_DISCOUNT`.
 
-Format: `https://discord.com/api/webhooks/<id>/<token>`.
+## Configuration
 
-Untuk ping role: klik kanan role di Discord → **Copy Role ID**, lalu isi Variable `ROLE_ID_DISCOUNT`.
+### Environment variables
 
-## Konfigurasi lengkap
-
-### Environment / `.env`
-
-| Variable | Default | Fungsi |
+| Variable | Default | Description |
 | --- | --- | --- |
-| `STEAM_COUNTRY_CODE` | `id` | Region Steam |
-| `STEAM_LANGUAGE` | `indonesian` | Bahasa Steam |
-| `STEAM_CURRENCY` | `IDR` | Mata uang yang diterima |
-| `MONITOR_INTERVAL_MINUTES` | `30` | Interval mode `dev:loop` |
-| `MISSED_RUNS_BEFORE_ENDED` | `2` | Run berturut-turut sebelum diskon dinyatakan berakhir |
-| `VALIDATE_WITH_APPDETAILS` | `true` | Validasi tipe produk via `appdetails` |
-| `APPDETAILS_VALIDATION_LIMIT` | `25` | Maks. validasi `appdetails` per run |
-| `ENABLE_DAILY_SUMMARY` | `true` | Aktifkan ringkasan harian |
-| `DAILY_SUMMARY_HOUR_WIB` | `9` | Jam ringkasan harian (WIB) |
-| `STEAM_REQUEST_TIMEOUT_MS` | `15000` | Timeout tiap request |
-| `STEAM_MAX_RETRIES` | `3` | Jumlah percobaan |
-| `STEAM_RETRY_BASE_MS` | `500` | Backoff awal |
-| `STEAM_MIN_REQUEST_INTERVAL_MS` | `700` | Jarak minimal antar request |
-| `STEAM_MAX_REQUESTS_PER_MINUTE` | `80` | Batas request Steam per menit |
-| `STEAM_CACHE_TTL_MINUTES` | `10` | TTL cache storefront |
-| `APPDETAILS_CACHE_TTL_MINUTES` | `720` | TTL cache `appdetails`/`appreviews` |
-| `STATE_FILE` | `state.json` | Lokasi file state |
-| `MAX_HISTORY_ENTRIES` | `500` | Maks. entri riwayat |
-| `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
+| `STEAM_COUNTRY_CODE` | `id` | Steam region |
+| `STEAM_LANGUAGE` | `indonesian` | Steam language |
+| `STEAM_CURRENCY` | `IDR` | Accepted currency |
+| `MONITOR_INTERVAL_MINUTES` | `30` | Interval for `dev:loop` |
+| `MISSED_RUNS_BEFORE_ENDED` | `2` | Runs without an appearance before a discount is considered ended |
+| `VALIDATE_WITH_APPDETAILS` | `true` | Validate product type through `appdetails` |
+| `APPDETAILS_VALIDATION_LIMIT` | `25` | Maximum `appdetails` validations per run |
+| `ENABLE_DAILY_SUMMARY` | `true` | Enable the daily summary |
+| `DAILY_SUMMARY_HOUR_WIB` | `9` | Daily summary hour in WIB |
+| `STEAM_REQUEST_TIMEOUT_MS` | `15000` | Per-request timeout |
+| `STEAM_MAX_RETRIES` | `3` | Maximum attempts |
+| `STEAM_RETRY_BASE_MS` | `500` | Initial backoff delay |
+| `STEAM_MIN_REQUEST_INTERVAL_MS` | `700` | Minimum gap between requests |
+| `STEAM_MAX_REQUESTS_PER_MINUTE` | `80` | Steam request limit per minute |
+| `STEAM_CACHE_TTL_MINUTES` | `10` | Storefront cache TTL |
+| `APPDETAILS_CACHE_TTL_MINUTES` | `720` | `appdetails` / `appreviews` cache TTL |
+| `STATE_FILE` | `state.json` | State file path |
+| `MAX_HISTORY_ENTRIES` | `500` | Maximum history entries |
+| `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, or `error` |
 
-Filter utama (`MIN_DISCOUNT_PERCENT`, `MIN_PRICE_IDR`, `MAX_PRICE_IDR`, `WHITELIST_KEYWORDS`, `PING_DISCOUNT_PERCENT`, `ROLE_ID_DISCOUNT`, `MIN_REVIEW_*`, `MIN_METACRITIC`, `ALLOW_UNRATED`) dibaca dari variabel yang sama seperti di tabel GitHub di atas.
+Filter variables use the same names as in the GitHub tables above.
 
-### Contoh konfigurasi pribadi
+### Example personal configuration
 
 ```env
 MIN_DISCOUNT_PERCENT=20
@@ -254,81 +233,90 @@ MIN_METACRITIC=70
 ALLOW_UNRATED=false
 ```
 
-Dengan konfigurasi ini:
-- diskon < 20% dilewati, kecuali game mengandung kata `hades`, `elden ring`, atau `stardew`;
-- harga setelah diskon harus Rp10.000–Rp1.000.000;
-- game dengan ulasan < 80% positif (minimal 1.000 ulasan) atau Metacritic < 70 dilewati;
-- role akan di-ping kalau diskon ≥ 75% atau game masuk whitelist.
+This skips discounts below 20%, except for whitelisted titles, requires a discounted price between Rp10,000 and Rp1,000,000, rejects games below 80% positive reviews or a Metacritic score of 70, and mentions the role for discounts of 75% or more.
 
-## Ketahanan & keamanan
+## Reliability and security
 
-- Webhook URL hanya dibaca dari environment/Secret dan **tidak pernah dicetak ke log**.
-- Tidak ada token di repository; `state.json` hanya berisi data publik Steam, riwayat, dan cache.
-- `.env` masuk `.gitignore`; `.env.example` hanya placeholder.
-- Semua request Steam dipacingkan, di-cache, dan diretry dengan backoff + `Retry-After`.
-- Harga yang tidak valid (mata uang bukan IDR, harga kosong, diskon mustahil) dibuang, bukan dianggap Rp0.
-- Kalau semua sumber gagal atau jumlah diskon turun drastis, run dihentikan: **tanpa notifikasi dan tanpa perubahan state**.
-- Diskon yang hilang baru dianggap berakhir setelah 2 run, mencegah notifikasi palsu saat Steam gangguan.
-- `state.json` ditulis atomik; kalau rusak, file cadangan `.corrupt-*` dibuat dan state kosong dipakai.
+- Webhook URLs are read from the environment and redacted from logs and errors.
+- No tokens are stored in the repository. `state.json` contains only public Steam data, history, and cache entries.
+- `.env` is ignored by Git; `.env.example` contains placeholders only.
+- Steam requests are rate-limited, cached, and retried with backoff and `Retry-After`.
+- Invalid prices are discarded rather than treated as zero.
+- A run is cancelled without notifications or state changes when all sources fail or the result size drops sharply.
+- A missing game is considered "ended" only after two runs, avoiding false alerts during Steam outages.
+- `state.json` is written atomically. If it is corrupted, a `.corrupt-*` backup is created and a fresh state is used.
 
-## Arsitektur
+## Architecture
 
 ```text
 src/
-├── config.ts              # Konfigurasi & validasi environment
-├── types.ts               # Tipe data bersama
-├── detector.ts            # Deteksi perubahan diskon/harga (pure function)
-├── tracker.ts             # Apply snapshot, dedup, riwayat, state
-├── storage.ts             # Baca/tulis state.json + backup saat rusak
-├── index.ts               # Orkestrasi, daily summary, health alert
+├── config.ts              # Environment parsing and validation
+├── types.ts               # Shared types
+├── detector.ts            # Pure change-detection functions
+├── tracker.ts             # Snapshot application, deduplication, history
+├── storage.ts             # Atomic state.json read/write and backups
+├── index.ts               # Orchestration, daily summary, health alerts
 ├── steam/
-│   ├── client.ts          # featuredcategories / search / appdetails / appreviews
-│   ├── parser.ts          # Validasi JSON & parsing HTML specials
-│   └── validation.ts      # Validasi snapshot & URL gambar
+│   ├── client.ts          # Steam Store endpoint client
+│   ├── parser.ts          # JSON validation and specials HTML parser
+│   └── validation.ts      # Snapshot and image URL validation
 ├── discord/
-│   ├── embed.ts           # Embed Builder, batching, ping role, formatter Rupiah
-│   └── webhook.ts         # Pengirim Incoming Webhook + retry
+│   ├── embed.ts           # Embed builder, batching, role mentions, IDR formatting
+│   └── webhook.ts         # Webhook delivery with retry
 └── utils/
-    ├── http.ts            # Timeout, retry/backoff, 429, rate limit, cache
-    ├── keywords.ts        # Normalisasi & pencocokan whitelist
-    ├── logger.ts          # Logger yang menyaring webhook URL
-    ├── money.ts           # Parser & formatter IDR
-    └── redact.ts          # Redaksi rahasia
+    ├── http.ts            # Timeout, backoff, 429 handling, rate limit, cache
+    ├── keywords.ts        # Whitelist normalization and matching
+    ├── logger.ts          # Logger with secret redaction
+    ├── money.ts           # IDR parsing and formatting
+    └── redact.ts          # Secret redaction helpers
 ```
 
-Alur: `SteamClient → validator/filter → detector → tracker → embed builder → DiscordWebhook → Storage`.
+Flow: `SteamClient → validation/filtering → detector → tracker → embed builder → DiscordWebhook → Storage`.
 
-## Unit test
+## Tests
 
 ```bash
 npm test
-# atau
+# or
 npm run check
 ```
 
-Cakupan test:
+Coverage includes discount detection, price and whitelist filters, notification deduplication, Steam JSON/HTML parsing, embed batching, role mentions, and secret redaction.
 
-- pendeteksian diskon baru, naik/turun, perubahan harga, dan berakhir;
-- filter diskon minimum, harga minimum/maksimum, dan whitelist;
-- deduplikasi notifikasi (termasuk siklus diskon berakhir → mulai lagi);
-- parsing JSON `featuredcategories` dan HTML halaman specials;
-- builder Embed, batching 5 embed, dan ping role;
-- redaksi URL webhook pada log/error.
+## Non-goals
 
-## Bukan fitur
+This project intentionally stays focused. It does not include:
 
-Proyek ini sengaja fokus. Tidak ada:
+- a web dashboard,
+- Telegram or other notification platforms,
+- Epic Games or other stores,
+- third-party price aggregators,
+- notifications when no valid data has changed.
 
-- dashboard web,
-- Telegram Bot,
-- Epic Games / toko lain,
-- IsThereAnyDeal, CheapShark, SteamDB, atau layanan perantara harga,
-- pengiriman notifikasi tanpa perubahan data yang valid.
+## Community files
 
-## Kontribusi
+- [CHANGELOG.md](CHANGELOG.md)
+- [SECURITY.md](SECURITY.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
 
-Fork, buat branch, jalankan `npm run check`, lalu buka pull request. Lihat [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan singkat.
+## AI-assisted development
 
-## Lisensi
+AI-assisted development tools, including OpenCode, were used to support parts of the development and documentation process. All generated or suggested contributions are subject to human review and verification.
 
-MIT — lihat [LICENSE](LICENSE).
+## Acknowledgements
+
+- [OpenCode](https://opencode.ai/) — AI-assisted development tool used during implementation and documentation work.
+- [Steam](https://store.steampowered.com/) — source platform for the storefront data monitored by this project.
+- [Discord](https://discord.com/) — notification platform used through incoming webhooks.
+- [Node.js](https://nodejs.org/), [TypeScript](https://www.typescriptlang.org/), and [Vitest](https://vitest.dev/) — development and testing tooling.
+
+These references identify tools and platforms used by the project. They do not imply any official partnership, endorsement, sponsorship, or affiliation.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
