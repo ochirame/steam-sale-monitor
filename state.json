@@ -13,7 +13,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-22T03:25:47.471Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "1086940": {
       "appId": 1086940,
@@ -91,7 +91,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "2406770": {
       "appId": 2406770,
@@ -129,8 +129,8 @@
       "url": "https://store.steampowered.com/app/3764200/?cc=id&l=indonesian",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1797557257",
       "firstSeenAt": "2026-12-22T03:25:47.471Z",
-      "lastSeenAt": "2026-12-22T03:25:47.471Z",
-      "missedRuns": 2
+      "lastSeenAt": "2026-12-22T22:40:41.013Z",
+      "missedRuns": 0
     },
     "4530370": {
       "appId": 4530370,
@@ -142,16 +142,30 @@
       "url": "https://store.steampowered.com/app/4530370/?cc=id&l=indonesian",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
-      "lastSeenAt": "2026-12-21T22:10:36.745Z",
-      "missedRuns": 3
+      "lastSeenAt": "2026-12-22T22:40:41.013Z",
+      "missedRuns": 0
+    },
+    "5335510": {
+      "appId": 5335510,
+      "name": "Moon Sweepers",
+      "normalPrice": 8549900,
+      "currentPrice": 6839900,
+      "discountPercent": 20,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/5335510/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
+      "firstSeenAt": "2026-12-22T22:40:41.013Z",
+      "lastSeenAt": "2026-12-22T22:40:41.013Z",
+      "missedRuns": 0
     }
   },
   "notifications": {
     "lastNotified": {
       "413150": "NEW_DISCOUNT:413150:11599900:6959900:40",
       "1326470": "NEW_DISCOUNT:1326470:24599900:6641900:73",
-      "3764200": "DISCOUNT_ENDED:3764200:91000000:91000000:0",
-      "4530370": "DISCOUNT_ENDED:4530370:65000000:65000000:0"
+      "3764200": "NEW_DISCOUNT:3764200:91000000:51870000:43",
+      "4530370": "NEW_DISCOUNT:4530370:65000000:52000000:20",
+      "5335510": "NEW_DISCOUNT:5335510:8549900:6839900:20"
     },
     "history": [
       {
@@ -207,6 +221,33 @@
         "normalPrice": 91000000,
         "currentPrice": 91000000,
         "discountPercent": 0
+      },
+      {
+        "at": "2026-12-22T22:40:41.013Z",
+        "appId": 4530370,
+        "name": "Football Manager 27",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 65000000,
+        "currentPrice": 52000000,
+        "discountPercent": 20
+      },
+      {
+        "at": "2026-12-22T22:40:41.013Z",
+        "appId": 3764200,
+        "name": "Resident Evil Requiem",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 91000000,
+        "currentPrice": 51870000,
+        "discountPercent": 43
+      },
+      {
+        "at": "2026-12-22T22:40:41.013Z",
+        "appId": 5335510,
+        "name": "Moon Sweepers",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 8549900,
+        "currentPrice": 6839900,
+        "discountPercent": 20
       }
     ]
   },
@@ -217,18 +258,6 @@
     "consecutiveFailures": 0
   },
   "cache": {
-    "appdetails:1326470": {
-      "expiresAt": "2026-12-22T22:37:05.142Z",
-      "value": {
-        "status": "ok",
-        "name": "Sons Of The Forest",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
-        "normalPrice": 24599900,
-        "currentPrice": 6641900,
-        "discountPercent": 73,
-        "reviewCount": 292005
-      }
-    },
     "appdetails:1086940": {
       "expiresAt": "2026-12-23T05:48:45.013Z",
       "value": {
@@ -330,7 +359,56 @@
         "reviewCount": 912615,
         "metacriticScore": 89
       }
+    },
+    "appdetails:1326470": {
+      "expiresAt": "2026-12-23T10:40:41.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Sons Of The Forest",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+        "normalPrice": 24599900,
+        "currentPrice": 6641900,
+        "discountPercent": 73,
+        "reviewCount": 292088
+      }
+    },
+    "appdetails:4530370": {
+      "expiresAt": "2026-12-23T10:40:41.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Football Manager 27",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
+        "normalPrice": 65000000,
+        "currentPrice": 52000000,
+        "discountPercent": 20,
+        "reviewCount": 4314
+      }
+    },
+    "appdetails:3764200": {
+      "expiresAt": "2026-12-23T10:40:41.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Resident Evil Requiem",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1797557257",
+        "normalPrice": 91000000,
+        "currentPrice": 51870000,
+        "discountPercent": 43,
+        "reviewCount": 121487,
+        "metacriticScore": 92
+      }
+    },
+    "appdetails:5335510": {
+      "expiresAt": "2026-12-23T10:40:41.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Moon Sweepers",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
+        "normalPrice": 8549900,
+        "currentPrice": 6839900,
+        "discountPercent": 20,
+        "reviewCount": 20077
+      }
     }
   },
-  "lastRunAt": "2026-12-22T17:48:45.013Z"
+  "lastRunAt": "2026-12-22T22:40:41.013Z"
 }
