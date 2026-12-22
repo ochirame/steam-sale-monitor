@@ -130,7 +130,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1797557257",
       "firstSeenAt": "2026-12-22T03:25:47.471Z",
       "lastSeenAt": "2026-12-22T03:25:47.471Z",
-      "missedRuns": 1
+      "missedRuns": 2
     },
     "4530370": {
       "appId": 4530370,
@@ -143,14 +143,14 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
       "lastSeenAt": "2026-12-21T22:10:36.745Z",
-      "missedRuns": 2
+      "missedRuns": 3
     }
   },
   "notifications": {
     "lastNotified": {
       "413150": "NEW_DISCOUNT:413150:11599900:6959900:40",
       "1326470": "NEW_DISCOUNT:1326470:24599900:6641900:73",
-      "3764200": "NEW_DISCOUNT:3764200:91000000:51870000:43",
+      "3764200": "DISCOUNT_ENDED:3764200:91000000:91000000:0",
       "4530370": "DISCOUNT_ENDED:4530370:65000000:65000000:0"
     },
     "history": [
@@ -198,6 +198,15 @@
         "normalPrice": 65000000,
         "currentPrice": 65000000,
         "discountPercent": 0
+      },
+      {
+        "at": "2026-12-22T17:48:45.013Z",
+        "appId": 3764200,
+        "name": "Resident Evil Requiem",
+        "type": "DISCOUNT_ENDED",
+        "normalPrice": 91000000,
+        "currentPrice": 91000000,
+        "discountPercent": 0
       }
     ]
   },
@@ -208,121 +217,6 @@
     "consecutiveFailures": 0
   },
   "cache": {
-    "appdetails:1086940": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "Baldur's Gate 3",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
-        "normalPrice": 69999900,
-        "currentPrice": 45499900,
-        "discountPercent": 35,
-        "reviewCount": 772379,
-        "metacriticScore": 96
-      }
-    },
-    "appdetails:1174180": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "Red Dead Redemption 2",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
-        "normalPrice": 87900000,
-        "currentPrice": 21975000,
-        "discountPercent": 75,
-        "reviewCount": 896947,
-        "metacriticScore": 93
-      }
-    },
-    "appdetails:1245620": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "ELDEN RING",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
-        "normalPrice": 59900000,
-        "currentPrice": 38935000,
-        "discountPercent": 35,
-        "reviewCount": 844505,
-        "metacriticScore": 94
-      }
-    },
-    "appdetails:1091500": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "Cyberpunk 2077",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
-        "normalPrice": 69999900,
-        "currentPrice": 20999900,
-        "discountPercent": 70,
-        "reviewCount": 928693,
-        "metacriticScore": 86
-      }
-    },
-    "appdetails:2406770": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "Bodycam",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
-        "normalPrice": 28499900,
-        "currentPrice": 21374900,
-        "discountPercent": 25,
-        "reviewCount": 79178
-      }
-    },
-    "appdetails:1426210": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "It Takes Two",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
-        "normalPrice": 47900000,
-        "currentPrice": 9580000,
-        "discountPercent": 80,
-        "reviewCount": 225250,
-        "metacriticScore": 89
-      }
-    },
-    "appdetails:413150": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "Stardew Valley",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
-        "normalPrice": 11599900,
-        "currentPrice": 6959900,
-        "discountPercent": 40,
-        "reviewCount": 912396,
-        "metacriticScore": 89
-      }
-    },
-    "appdetails:3764200": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "Resident Evil Requiem",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1797557257",
-        "normalPrice": 91000000,
-        "currentPrice": 51870000,
-        "discountPercent": 43,
-        "reviewCount": 121420,
-        "metacriticScore": 92
-      }
-    },
-    "appdetails:3240220": {
-      "expiresAt": "2026-12-22T15:25:47.471Z",
-      "value": {
-        "status": "ok",
-        "name": "Grand Theft Auto V Enhanced",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
-        "normalPrice": 43900000,
-        "currentPrice": 21950000,
-        "discountPercent": 50,
-        "reviewCount": 248101
-      }
-    },
     "appdetails:1326470": {
       "expiresAt": "2026-12-22T22:37:05.142Z",
       "value": {
@@ -334,7 +228,109 @@
         "discountPercent": 73,
         "reviewCount": 292005
       }
+    },
+    "appdetails:1086940": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Baldur's Gate 3",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
+        "normalPrice": 69999900,
+        "currentPrice": 45499900,
+        "discountPercent": 35,
+        "reviewCount": 772438,
+        "metacriticScore": 96
+      }
+    },
+    "appdetails:1245620": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "ELDEN RING",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+        "normalPrice": 59900000,
+        "currentPrice": 38935000,
+        "discountPercent": 35,
+        "reviewCount": 844597,
+        "metacriticScore": 94
+      }
+    },
+    "appdetails:1174180": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Red Dead Redemption 2",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+        "normalPrice": 87900000,
+        "currentPrice": 21975000,
+        "discountPercent": 75,
+        "reviewCount": 897255,
+        "metacriticScore": 93
+      }
+    },
+    "appdetails:1426210": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "It Takes Two",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
+        "normalPrice": 47900000,
+        "currentPrice": 9580000,
+        "discountPercent": 80,
+        "reviewCount": 225322,
+        "metacriticScore": 89
+      }
+    },
+    "appdetails:2406770": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Bodycam",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
+        "normalPrice": 28499900,
+        "currentPrice": 21374900,
+        "discountPercent": 25,
+        "reviewCount": 79257
+      }
+    },
+    "appdetails:3240220": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Grand Theft Auto V Enhanced",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
+        "normalPrice": 43900000,
+        "currentPrice": 21950000,
+        "discountPercent": 50,
+        "reviewCount": 248252
+      }
+    },
+    "appdetails:1091500": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Cyberpunk 2077",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
+        "normalPrice": 69999900,
+        "currentPrice": 20999900,
+        "discountPercent": 70,
+        "reviewCount": 928900,
+        "metacriticScore": 86
+      }
+    },
+    "appdetails:413150": {
+      "expiresAt": "2026-12-23T05:48:45.013Z",
+      "value": {
+        "status": "ok",
+        "name": "Stardew Valley",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+        "normalPrice": 11599900,
+        "currentPrice": 6959900,
+        "discountPercent": 40,
+        "reviewCount": 912615,
+        "metacriticScore": 89
+      }
     }
   },
-  "lastRunAt": "2026-12-22T10:37:05.142Z"
+  "lastRunAt": "2026-12-22T17:48:45.013Z"
 }
