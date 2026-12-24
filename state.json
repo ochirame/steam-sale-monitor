@@ -12,8 +12,8 @@
       "url": "https://store.steampowered.com/app/413150/?cc=id&l=indonesian",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
-      "lastSeenAt": "2026-12-22T03:25:47.471Z",
-      "missedRuns": 2
+      "lastSeenAt": "2026-12-24T02:52:33.095Z",
+      "missedRuns": 0
     },
     "1086940": {
       "appId": 1086940,
@@ -78,7 +78,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-22T10:37:05.142Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "1426210": {
       "appId": 1426210,
@@ -91,7 +91,20 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 2
+      "missedRuns": 3
+    },
+    "2288340": {
+      "appId": 2288340,
+      "name": "ACE COMBAT 8: WINGS OF THEVE",
+      "normalPrice": 89900000,
+      "currentPrice": 62930000,
+      "discountPercent": 30,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/2288340/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
+      "firstSeenAt": "2026-12-24T02:52:33.095Z",
+      "lastSeenAt": "2026-12-24T02:52:33.095Z",
+      "missedRuns": 0
     },
     "2406770": {
       "appId": 2406770,
@@ -143,7 +156,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "5335510": {
       "appId": 5335510,
@@ -156,17 +169,18 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
       "firstSeenAt": "2026-12-22T22:40:41.013Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 1
+      "missedRuns": 2
     }
   },
   "notifications": {
     "lastNotified": {
-      "413150": "DISCOUNT_ENDED:413150:11599900:11599900:0",
+      "413150": "NEW_DISCOUNT:413150:11599900:6959900:40",
       "1326470": "NEW_DISCOUNT:1326470:24599900:6641900:73",
       "1426210": "DISCOUNT_ENDED:1426210:47900000:47900000:0",
+      "2288340": "NEW_DISCOUNT:2288340:89900000:62930000:30",
       "3764200": "NEW_DISCOUNT:3764200:91000000:51870000:43",
       "4530370": "NEW_DISCOUNT:4530370:65000000:52000000:20",
-      "5335510": "NEW_DISCOUNT:5335510:8549900:6839900:20"
+      "5335510": "DISCOUNT_ENDED:5335510:8549900:8549900:0"
     },
     "history": [
       {
@@ -267,11 +281,38 @@
         "normalPrice": 47900000,
         "currentPrice": 47900000,
         "discountPercent": 0
+      },
+      {
+        "at": "2026-12-24T02:52:33.095Z",
+        "appId": 2288340,
+        "name": "ACE COMBAT 8: WINGS OF THEVE",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 89900000,
+        "currentPrice": 62930000,
+        "discountPercent": 30
+      },
+      {
+        "at": "2026-12-24T02:52:33.095Z",
+        "appId": 413150,
+        "name": "Stardew Valley",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 11599900,
+        "currentPrice": 6959900,
+        "discountPercent": 40
+      },
+      {
+        "at": "2026-12-24T02:52:33.095Z",
+        "appId": 5335510,
+        "name": "Moon Sweepers",
+        "type": "DISCOUNT_ENDED",
+        "normalPrice": 8549900,
+        "currentPrice": 8549900,
+        "discountPercent": 0
       }
     ]
   },
   "dailySummary": {
-    "lastDate": "2026-12-22"
+    "lastDate": "2026-12-24"
   },
   "health": {
     "consecutiveFailures": 0
@@ -389,7 +430,32 @@
         "discountPercent": 73,
         "reviewCount": 292232
       }
+    },
+    "appdetails:2288340": {
+      "expiresAt": "2026-12-24T14:52:33.095Z",
+      "value": {
+        "status": "ok",
+        "name": "ACE COMBAT 8: WINGS OF THEVE",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
+        "normalPrice": 89900000,
+        "currentPrice": 62930000,
+        "discountPercent": 30,
+        "reviewCount": 27037
+      }
+    },
+    "appdetails:413150": {
+      "expiresAt": "2026-12-24T14:52:33.095Z",
+      "value": {
+        "status": "ok",
+        "name": "Stardew Valley",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+        "normalPrice": 11599900,
+        "currentPrice": 6959900,
+        "discountPercent": 40,
+        "reviewCount": 912955,
+        "metacriticScore": 89
+      }
     }
   },
-  "lastRunAt": "2026-12-23T22:28:20.982Z"
+  "lastRunAt": "2026-12-24T02:52:33.095Z"
 }
