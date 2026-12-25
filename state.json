@@ -2,6 +2,19 @@
   "version": 1,
   "initialized": true,
   "games": {
+    "266410": {
+      "appId": 266410,
+      "name": "iRacing",
+      "normalPrice": 10464900,
+      "currentPrice": 4185900,
+      "discountPercent": 60,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/266410/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1797007029",
+      "firstSeenAt": "2026-12-25T09:17:44.722Z",
+      "lastSeenAt": "2026-12-25T09:17:44.722Z",
+      "missedRuns": 0
+    },
     "413150": {
       "appId": 413150,
       "name": "Stardew Valley",
@@ -13,7 +26,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-24T02:52:33.095Z",
-      "missedRuns": 2
+      "missedRuns": 3
     },
     "1086940": {
       "appId": 1086940,
@@ -78,7 +91,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-22T10:37:05.142Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "1426210": {
       "appId": 1426210,
@@ -91,7 +104,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 5
+      "missedRuns": 6
     },
     "2288340": {
       "appId": 2288340,
@@ -104,7 +117,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
       "firstSeenAt": "2026-12-24T02:52:33.095Z",
       "lastSeenAt": "2026-12-25T02:02:09.937Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "2406770": {
       "appId": 2406770,
@@ -130,7 +143,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/4b9a052f98890bffe6af6ae6b60eab8e382a49b5/header_alt_assets_7.jpg?t=1797379308",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-24T21:50:58.960Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "3240220": {
       "appId": 3240220,
@@ -142,8 +155,8 @@
       "url": "https://store.steampowered.com/app/3240220/?cc=id&l=indonesian",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
-      "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 1
+      "lastSeenAt": "2026-12-25T09:17:44.722Z",
+      "missedRuns": 0
     },
     "3321460": {
       "appId": 3321460,
@@ -156,7 +169,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1798107232",
       "firstSeenAt": "2026-12-25T02:02:09.937Z",
       "lastSeenAt": "2026-12-25T02:02:09.937Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "3764200": {
       "appId": 3764200,
@@ -182,7 +195,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-24T21:50:58.960Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "4530370": {
       "appId": 4530370,
@@ -195,7 +208,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "5335510": {
       "appId": 5335510,
@@ -208,16 +221,18 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
       "firstSeenAt": "2026-12-22T22:40:41.013Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 4
+      "missedRuns": 5
     }
   },
   "notifications": {
     "lastNotified": {
+      "266410": "NEW_DISCOUNT:266410:10464900:4185900:60",
       "413150": "DISCOUNT_ENDED:413150:11599900:11599900:0",
       "1326470": "DISCOUNT_ENDED:1326470:24599900:24599900:0",
       "1426210": "DISCOUNT_ENDED:1426210:47900000:47900000:0",
       "2288340": "NEW_DISCOUNT:2288340:89900000:62930000:30",
       "2483190": "NEW_DISCOUNT:2483190:89900000:67425000:25",
+      "3240220": "NEW_DISCOUNT:3240220:43900000:21950000:50",
       "3321460": "NEW_DISCOUNT:3321460:79900000:63920000:20",
       "3764200": "NEW_DISCOUNT:3764200:91000000:51870000:43",
       "3768760": "NEW_DISCOUNT:3768760:73000000:36500000:50",
@@ -404,6 +419,24 @@
         "normalPrice": 11599900,
         "currentPrice": 11599900,
         "discountPercent": 0
+      },
+      {
+        "at": "2026-12-25T09:17:44.722Z",
+        "appId": 266410,
+        "name": "iRacing",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 10464900,
+        "currentPrice": 4185900,
+        "discountPercent": 60
+      },
+      {
+        "at": "2026-12-25T09:17:44.722Z",
+        "appId": 3240220,
+        "name": "Grand Theft Auto V Enhanced",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 43900000,
+        "currentPrice": 21950000,
+        "discountPercent": 50
       }
     ]
   },
@@ -551,7 +584,20 @@
         "discountPercent": 30,
         "reviewCount": 27194
       }
+    },
+    "appdetails:266410": {
+      "expiresAt": "2026-12-25T21:17:44.722Z",
+      "value": {
+        "status": "ok",
+        "name": "iRacing",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1797007029",
+        "normalPrice": 10464900,
+        "currentPrice": 4185900,
+        "discountPercent": 60,
+        "reviewCount": 6395,
+        "metacriticScore": 79
+      }
     }
   },
-  "lastRunAt": "2026-12-25T02:02:09.937Z"
+  "lastRunAt": "2026-12-25T09:17:44.722Z"
 }
