@@ -13,7 +13,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1797007029",
       "firstSeenAt": "2026-12-25T09:17:44.722Z",
       "lastSeenAt": "2026-12-25T09:17:44.722Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "284160": {
       "appId": 284160,
@@ -26,7 +26,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
       "firstSeenAt": "2026-12-25T21:47:36.151Z",
       "lastSeenAt": "2026-12-25T21:47:36.151Z",
-      "missedRuns": 2
+      "missedRuns": 3
     },
     "413150": {
       "appId": 413150,
@@ -39,7 +39,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-24T02:52:33.095Z",
-      "missedRuns": 6
+      "missedRuns": 7
     },
     "1086940": {
       "appId": 1086940,
@@ -117,7 +117,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 9
+      "missedRuns": 10
     },
     "2288340": {
       "appId": 2288340,
@@ -130,7 +130,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
       "firstSeenAt": "2026-12-24T02:52:33.095Z",
       "lastSeenAt": "2026-12-26T01:57:44.365Z",
-      "missedRuns": 1
+      "missedRuns": 2
     },
     "2406770": {
       "appId": 2406770,
@@ -182,7 +182,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1798107232",
       "firstSeenAt": "2026-12-25T02:02:09.937Z",
       "lastSeenAt": "2026-12-25T02:02:09.937Z",
-      "missedRuns": 4
+      "missedRuns": 5
     },
     "3764200": {
       "appId": 3764200,
@@ -208,7 +208,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-24T21:50:58.960Z",
-      "missedRuns": 4
+      "missedRuns": 5
     },
     "4530370": {
       "appId": 4530370,
@@ -221,7 +221,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 7
+      "missedRuns": 8
     },
     "5335510": {
       "appId": 5335510,
@@ -234,7 +234,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
       "firstSeenAt": "2026-12-22T22:40:41.013Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 8
+      "missedRuns": 9
     }
   },
   "notifications": {
@@ -244,7 +244,7 @@
       "413150": "DISCOUNT_ENDED:413150:11599900:11599900:0",
       "1326470": "NEW_DISCOUNT:1326470:24599900:6641900:73",
       "1426210": "DISCOUNT_ENDED:1426210:47900000:47900000:0",
-      "2288340": "NEW_DISCOUNT:2288340:89900000:62930000:30",
+      "2288340": "DISCOUNT_ENDED:2288340:89900000:89900000:0",
       "2483190": "NEW_DISCOUNT:2483190:89900000:67425000:25",
       "3240220": "NEW_DISCOUNT:3240220:43900000:21950000:50",
       "3321460": "DISCOUNT_ENDED:3321460:79900000:79900000:0",
@@ -523,6 +523,15 @@
         "normalPrice": 20699900,
         "currentPrice": 20699900,
         "discountPercent": 0
+      },
+      {
+        "at": "2026-12-26T23:16:28.775Z",
+        "appId": 2288340,
+        "name": "ACE COMBAT 8: WINGS OF THEVE",
+        "type": "DISCOUNT_ENDED",
+        "normalPrice": 89900000,
+        "currentPrice": 89900000,
+        "discountPercent": 0
       }
     ]
   },
@@ -647,5 +656,5 @@
       }
     }
   },
-  "lastRunAt": "2026-12-26T19:31:38.077Z"
+  "lastRunAt": "2026-12-26T23:16:28.775Z"
 }
