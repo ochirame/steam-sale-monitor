@@ -13,7 +13,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1797007029",
       "firstSeenAt": "2026-12-25T09:17:44.722Z",
       "lastSeenAt": "2026-12-25T09:17:44.722Z",
-      "missedRuns": 2
+      "missedRuns": 3
     },
     "284160": {
       "appId": 284160,
@@ -26,7 +26,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
       "firstSeenAt": "2026-12-25T21:47:36.151Z",
       "lastSeenAt": "2026-12-25T21:47:36.151Z",
-      "missedRuns": 1
+      "missedRuns": 2
     },
     "413150": {
       "appId": 413150,
@@ -39,7 +39,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-24T02:52:33.095Z",
-      "missedRuns": 5
+      "missedRuns": 6
     },
     "1086940": {
       "appId": 1086940,
@@ -103,8 +103,8 @@
       "url": "https://store.steampowered.com/app/1326470/?cc=id&l=indonesian",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
-      "lastSeenAt": "2026-12-22T10:37:05.142Z",
-      "missedRuns": 6
+      "lastSeenAt": "2026-12-26T19:31:38.077Z",
+      "missedRuns": 0
     },
     "1426210": {
       "appId": 1426210,
@@ -117,7 +117,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 8
+      "missedRuns": 9
     },
     "2288340": {
       "appId": 2288340,
@@ -130,7 +130,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
       "firstSeenAt": "2026-12-24T02:52:33.095Z",
       "lastSeenAt": "2026-12-26T01:57:44.365Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "2406770": {
       "appId": 2406770,
@@ -182,7 +182,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1798107232",
       "firstSeenAt": "2026-12-25T02:02:09.937Z",
       "lastSeenAt": "2026-12-25T02:02:09.937Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "3764200": {
       "appId": 3764200,
@@ -208,7 +208,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-24T21:50:58.960Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "4530370": {
       "appId": 4530370,
@@ -221,7 +221,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 6
+      "missedRuns": 7
     },
     "5335510": {
       "appId": 5335510,
@@ -234,15 +234,15 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
       "firstSeenAt": "2026-12-22T22:40:41.013Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 7
+      "missedRuns": 8
     }
   },
   "notifications": {
     "lastNotified": {
       "266410": "DISCOUNT_ENDED:266410:10464900:10464900:0",
-      "284160": "NEW_DISCOUNT:284160:20699900:16559900:20",
+      "284160": "DISCOUNT_ENDED:284160:20699900:20699900:0",
       "413150": "DISCOUNT_ENDED:413150:11599900:11599900:0",
-      "1326470": "DISCOUNT_ENDED:1326470:24599900:24599900:0",
+      "1326470": "NEW_DISCOUNT:1326470:24599900:6641900:73",
       "1426210": "DISCOUNT_ENDED:1426210:47900000:47900000:0",
       "2288340": "NEW_DISCOUNT:2288340:89900000:62930000:30",
       "2483190": "NEW_DISCOUNT:2483190:89900000:67425000:25",
@@ -505,6 +505,24 @@
         "normalPrice": 10464900,
         "currentPrice": 10464900,
         "discountPercent": 0
+      },
+      {
+        "at": "2026-12-26T19:31:38.077Z",
+        "appId": 1326470,
+        "name": "Sons Of The Forest",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 24599900,
+        "currentPrice": 6641900,
+        "discountPercent": 73
+      },
+      {
+        "at": "2026-12-26T19:31:38.077Z",
+        "appId": 284160,
+        "name": "BeamNG.drive",
+        "type": "DISCOUNT_ENDED",
+        "normalPrice": 20699900,
+        "currentPrice": 20699900,
+        "discountPercent": 0
       }
     ]
   },
@@ -516,7 +534,7 @@
   },
   "cache": {
     "appdetails:1086940": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
+      "expiresAt": "2026-12-27T07:31:38.077Z",
       "value": {
         "status": "ok",
         "name": "Baldur's Gate 3",
@@ -524,12 +542,12 @@
         "normalPrice": 69999900,
         "currentPrice": 45499900,
         "discountPercent": 35,
-        "reviewCount": 772857,
+        "reviewCount": 772971,
         "metacriticScore": 96
       }
     },
     "appdetails:1245620": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
+      "expiresAt": "2026-12-27T07:31:38.077Z",
       "value": {
         "status": "ok",
         "name": "ELDEN RING",
@@ -537,37 +555,12 @@
         "normalPrice": 59900000,
         "currentPrice": 38935000,
         "discountPercent": 35,
-        "reviewCount": 845159,
+        "reviewCount": 845372,
         "metacriticScore": 94
       }
     },
-    "appdetails:2406770": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
-      "value": {
-        "status": "ok",
-        "name": "Bodycam",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
-        "normalPrice": 28499900,
-        "currentPrice": 21374900,
-        "discountPercent": 25,
-        "reviewCount": 79885
-      }
-    },
-    "appdetails:3764200": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
-      "value": {
-        "status": "ok",
-        "name": "Resident Evil Requiem",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
-        "normalPrice": 91000000,
-        "currentPrice": 51870000,
-        "discountPercent": 43,
-        "reviewCount": 121844,
-        "metacriticScore": 92
-      }
-    },
     "appdetails:1174180": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
+      "expiresAt": "2026-12-27T07:31:38.077Z",
       "value": {
         "status": "ok",
         "name": "Red Dead Redemption 2",
@@ -575,37 +568,24 @@
         "normalPrice": 87900000,
         "currentPrice": 21975000,
         "discountPercent": 75,
-        "reviewCount": 898780,
+        "reviewCount": 899212,
         "metacriticScore": 93
       }
     },
-    "appdetails:1091500": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
+    "appdetails:2406770": {
+      "expiresAt": "2026-12-27T07:31:38.077Z",
       "value": {
         "status": "ok",
-        "name": "Cyberpunk 2077",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
-        "normalPrice": 69999900,
-        "currentPrice": 20999900,
-        "discountPercent": 70,
-        "reviewCount": 930085,
-        "metacriticScore": 86
-      }
-    },
-    "appdetails:2483190": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
-      "value": {
-        "status": "ok",
-        "name": "Forza Horizon 6",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
-        "normalPrice": 89900000,
-        "currentPrice": 67425000,
+        "name": "Bodycam",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
+        "normalPrice": 28499900,
+        "currentPrice": 21374900,
         "discountPercent": 25,
-        "reviewCount": 104966
+        "reviewCount": 80084
       }
     },
     "appdetails:3240220": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
+      "expiresAt": "2026-12-27T07:31:38.077Z",
       "value": {
         "status": "ok",
         "name": "Grand Theft Auto V Enhanced",
@@ -613,33 +593,59 @@
         "normalPrice": 43900000,
         "currentPrice": 21950000,
         "discountPercent": 50,
-        "reviewCount": 249024
+        "reviewCount": 249258
       }
     },
-    "appdetails:284160": {
-      "expiresAt": "2026-12-26T09:47:36.151Z",
+    "appdetails:1091500": {
+      "expiresAt": "2026-12-27T07:31:38.077Z",
       "value": {
         "status": "ok",
-        "name": "BeamNG.drive",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
-        "normalPrice": 20699900,
-        "currentPrice": 16559900,
-        "discountPercent": 20,
-        "reviewCount": 408582
+        "name": "Cyberpunk 2077",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
+        "normalPrice": 69999900,
+        "currentPrice": 20999900,
+        "discountPercent": 70,
+        "reviewCount": 930475,
+        "metacriticScore": 86
       }
     },
-    "appdetails:2288340": {
-      "expiresAt": "2026-12-26T13:57:44.365Z",
+    "appdetails:2483190": {
+      "expiresAt": "2026-12-27T07:31:38.077Z",
       "value": {
         "status": "ok",
-        "name": "ACE COMBAT 8: WINGS OF THEVE",
-        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
+        "name": "Forza Horizon 6",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
         "normalPrice": 89900000,
-        "currentPrice": 62930000,
-        "discountPercent": 30,
-        "reviewCount": 27325
+        "currentPrice": 67425000,
+        "discountPercent": 25,
+        "reviewCount": 105059
+      }
+    },
+    "appdetails:3764200": {
+      "expiresAt": "2026-12-27T07:31:38.077Z",
+      "value": {
+        "status": "ok",
+        "name": "Resident Evil Requiem",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
+        "normalPrice": 91000000,
+        "currentPrice": 51870000,
+        "discountPercent": 43,
+        "reviewCount": 121961,
+        "metacriticScore": 92
+      }
+    },
+    "appdetails:1326470": {
+      "expiresAt": "2026-12-27T07:31:38.077Z",
+      "value": {
+        "status": "ok",
+        "name": "Sons Of The Forest",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+        "normalPrice": 24599900,
+        "currentPrice": 6641900,
+        "discountPercent": 73,
+        "reviewCount": 292739
       }
     }
   },
-  "lastRunAt": "2026-12-26T01:57:44.365Z"
+  "lastRunAt": "2026-12-26T19:31:38.077Z"
 }
