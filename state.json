@@ -13,7 +13,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1797007029",
       "firstSeenAt": "2026-12-25T09:17:44.722Z",
       "lastSeenAt": "2026-12-25T09:17:44.722Z",
-      "missedRuns": 4
+      "missedRuns": 5
     },
     "284160": {
       "appId": 284160,
@@ -26,7 +26,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
       "firstSeenAt": "2026-12-25T21:47:36.151Z",
       "lastSeenAt": "2026-12-25T21:47:36.151Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "413150": {
       "appId": 413150,
@@ -39,7 +39,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-24T02:52:33.095Z",
-      "missedRuns": 7
+      "missedRuns": 8
     },
     "1086940": {
       "appId": 1086940,
@@ -65,6 +65,19 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
+      "missedRuns": 0
+    },
+    "1144200": {
+      "appId": 1144200,
+      "name": "Ready or Not",
+      "normalPrice": 25599900,
+      "currentPrice": 10239900,
+      "discountPercent": 60,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/1144200/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/2b44644b033a996a9efb95051bb01809215d0d23/header.jpg?t=1796328284",
+      "firstSeenAt": "2026-12-27T02:42:29.913Z",
+      "lastSeenAt": "2026-12-27T02:42:29.913Z",
       "missedRuns": 0
     },
     "1174180": {
@@ -104,7 +117,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-26T19:31:38.077Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "1426210": {
       "appId": 1426210,
@@ -117,7 +130,20 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 10
+      "missedRuns": 11
+    },
+    "2215430": {
+      "appId": 2215430,
+      "name": "Ghost of Tsushima DIRECTOR'S CUT",
+      "normalPrice": 87900000,
+      "currentPrice": 43950000,
+      "discountPercent": 50,
+      "currency": "IDR",
+      "url": "https://store.steampowered.com/app/2215430/?cc=id&l=indonesian",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg?t=1763409398",
+      "firstSeenAt": "2026-12-27T02:42:29.913Z",
+      "lastSeenAt": "2026-12-27T02:42:29.913Z",
+      "missedRuns": 0
     },
     "2288340": {
       "appId": 2288340,
@@ -130,7 +156,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
       "firstSeenAt": "2026-12-24T02:52:33.095Z",
       "lastSeenAt": "2026-12-26T01:57:44.365Z",
-      "missedRuns": 2
+      "missedRuns": 3
     },
     "2406770": {
       "appId": 2406770,
@@ -156,7 +182,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-25T21:47:36.151Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "3240220": {
       "appId": 3240220,
@@ -182,7 +208,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1798107232",
       "firstSeenAt": "2026-12-25T02:02:09.937Z",
       "lastSeenAt": "2026-12-25T02:02:09.937Z",
-      "missedRuns": 5
+      "missedRuns": 6
     },
     "3764200": {
       "appId": 3764200,
@@ -208,7 +234,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-24T21:50:58.960Z",
-      "missedRuns": 5
+      "missedRuns": 6
     },
     "4530370": {
       "appId": 4530370,
@@ -221,7 +247,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 8
+      "missedRuns": 9
     },
     "5335510": {
       "appId": 5335510,
@@ -234,7 +260,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
       "firstSeenAt": "2026-12-22T22:40:41.013Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 9
+      "missedRuns": 10
     }
   },
   "notifications": {
@@ -242,8 +268,10 @@
       "266410": "DISCOUNT_ENDED:266410:10464900:10464900:0",
       "284160": "DISCOUNT_ENDED:284160:20699900:20699900:0",
       "413150": "DISCOUNT_ENDED:413150:11599900:11599900:0",
+      "1144200": "NEW_DISCOUNT:1144200:25599900:10239900:60",
       "1326470": "NEW_DISCOUNT:1326470:24599900:6641900:73",
       "1426210": "DISCOUNT_ENDED:1426210:47900000:47900000:0",
+      "2215430": "NEW_DISCOUNT:2215430:87900000:43950000:50",
       "2288340": "DISCOUNT_ENDED:2288340:89900000:89900000:0",
       "2483190": "NEW_DISCOUNT:2483190:89900000:67425000:25",
       "3240220": "NEW_DISCOUNT:3240220:43900000:21950000:50",
@@ -532,11 +560,29 @@
         "normalPrice": 89900000,
         "currentPrice": 89900000,
         "discountPercent": 0
+      },
+      {
+        "at": "2026-12-27T02:42:29.913Z",
+        "appId": 1144200,
+        "name": "Ready or Not",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 25599900,
+        "currentPrice": 10239900,
+        "discountPercent": 60
+      },
+      {
+        "at": "2026-12-27T02:42:29.913Z",
+        "appId": 2215430,
+        "name": "Ghost of Tsushima DIRECTOR'S CUT",
+        "type": "NEW_DISCOUNT",
+        "normalPrice": 87900000,
+        "currentPrice": 43950000,
+        "discountPercent": 50
       }
     ]
   },
   "dailySummary": {
-    "lastDate": "2026-12-25"
+    "lastDate": "2026-12-27"
   },
   "health": {
     "consecutiveFailures": 0
@@ -654,7 +700,31 @@
         "discountPercent": 73,
         "reviewCount": 292739
       }
+    },
+    "appdetails:1144200": {
+      "expiresAt": "2026-12-27T14:42:29.913Z",
+      "value": {
+        "status": "ok",
+        "name": "Ready or Not",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/2b44644b033a996a9efb95051bb01809215d0d23/header.jpg?t=1796328284",
+        "normalPrice": 25599900,
+        "currentPrice": 10239900,
+        "discountPercent": 60,
+        "reviewCount": 272952
+      }
+    },
+    "appdetails:2215430": {
+      "expiresAt": "2026-12-27T14:42:29.913Z",
+      "value": {
+        "status": "ok",
+        "name": "Ghost of Tsushima DIRECTOR'S CUT",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg?t=1763409398",
+        "normalPrice": 87900000,
+        "currentPrice": 43950000,
+        "discountPercent": 50,
+        "reviewCount": 68432
+      }
     }
   },
-  "lastRunAt": "2026-12-26T23:16:28.775Z"
+  "lastRunAt": "2026-12-27T02:42:29.913Z"
 }
