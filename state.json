@@ -13,7 +13,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1797007029",
       "firstSeenAt": "2026-12-25T09:17:44.722Z",
       "lastSeenAt": "2026-12-25T09:17:44.722Z",
-      "missedRuns": 8
+      "missedRuns": 9
     },
     "284160": {
       "appId": 284160,
@@ -26,7 +26,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
       "firstSeenAt": "2026-12-25T21:47:36.151Z",
       "lastSeenAt": "2026-12-25T21:47:36.151Z",
-      "missedRuns": 7
+      "missedRuns": 8
     },
     "413150": {
       "appId": 413150,
@@ -39,7 +39,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-24T02:52:33.095Z",
-      "missedRuns": 11
+      "missedRuns": 12
     },
     "1086940": {
       "appId": 1086940,
@@ -78,7 +78,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/2b44644b033a996a9efb95051bb01809215d0d23/header.jpg?t=1796328284",
       "firstSeenAt": "2026-12-27T02:42:29.913Z",
       "lastSeenAt": "2026-12-27T02:42:29.913Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "1174180": {
       "appId": 1174180,
@@ -130,7 +130,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
       "firstSeenAt": "2026-12-21T14:15:30.749Z",
       "lastSeenAt": "2026-12-21T14:15:30.749Z",
-      "missedRuns": 14
+      "missedRuns": 15
     },
     "2215430": {
       "appId": 2215430,
@@ -143,7 +143,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg?t=1763409398",
       "firstSeenAt": "2026-12-27T02:42:29.913Z",
       "lastSeenAt": "2026-12-27T02:42:29.913Z",
-      "missedRuns": 3
+      "missedRuns": 4
     },
     "2288340": {
       "appId": 2288340,
@@ -156,7 +156,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
       "firstSeenAt": "2026-12-24T02:52:33.095Z",
       "lastSeenAt": "2026-12-26T01:57:44.365Z",
-      "missedRuns": 6
+      "missedRuns": 7
     },
     "2406770": {
       "appId": 2406770,
@@ -182,7 +182,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-28T19:39:19.569Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "3164500": {
       "appId": 3164500,
@@ -194,8 +194,8 @@
       "url": "https://store.steampowered.com/app/3164500/?cc=id&l=indonesian",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg?t=1798107365",
       "firstSeenAt": "2026-12-28T01:27:16.317Z",
-      "lastSeenAt": "2026-12-28T01:27:16.317Z",
-      "missedRuns": 1
+      "lastSeenAt": "2026-12-29T02:43:14.763Z",
+      "missedRuns": 0
     },
     "3240220": {
       "appId": 3240220,
@@ -221,7 +221,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1798107232",
       "firstSeenAt": "2026-12-25T02:02:09.937Z",
       "lastSeenAt": "2026-12-25T02:02:09.937Z",
-      "missedRuns": 9
+      "missedRuns": 10
     },
     "3764200": {
       "appId": 3764200,
@@ -233,8 +233,8 @@
       "url": "https://store.steampowered.com/app/3764200/?cc=id&l=indonesian",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
       "firstSeenAt": "2026-12-22T03:25:47.471Z",
-      "lastSeenAt": "2026-12-24T21:50:58.960Z",
-      "missedRuns": 1
+      "lastSeenAt": "2026-12-29T02:43:14.763Z",
+      "missedRuns": 0
     },
     "3768760": {
       "appId": 3768760,
@@ -247,7 +247,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
       "firstSeenAt": "2026-12-24T21:50:58.960Z",
       "lastSeenAt": "2026-12-24T21:50:58.960Z",
-      "missedRuns": 9
+      "missedRuns": 10
     },
     "4530370": {
       "appId": 4530370,
@@ -260,7 +260,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
       "firstSeenAt": "2026-12-21T22:10:36.745Z",
       "lastSeenAt": "2026-12-28T19:39:19.569Z",
-      "missedRuns": 0
+      "missedRuns": 1
     },
     "5335510": {
       "appId": 5335510,
@@ -273,7 +273,7 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
       "firstSeenAt": "2026-12-22T22:40:41.013Z",
       "lastSeenAt": "2026-12-22T22:40:41.013Z",
-      "missedRuns": 13
+      "missedRuns": 14
     }
   },
   "notifications": {
@@ -632,7 +632,7 @@
     ]
   },
   "dailySummary": {
-    "lastDate": "2026-12-27"
+    "lastDate": "2026-12-29"
   },
   "health": {
     "consecutiveFailures": 0
@@ -749,7 +749,32 @@
         "discountPercent": 25,
         "reviewCount": 105331
       }
+    },
+    "appdetails:3764200": {
+      "expiresAt": "2026-12-29T14:43:14.763Z",
+      "value": {
+        "status": "ok",
+        "name": "Resident Evil Requiem",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
+        "normalPrice": 91000000,
+        "currentPrice": 51870000,
+        "discountPercent": 43,
+        "reviewCount": 122278,
+        "metacriticScore": 92
+      }
+    },
+    "appdetails:3164500": {
+      "expiresAt": "2026-12-29T14:43:14.763Z",
+      "value": {
+        "status": "ok",
+        "name": "Schedule I",
+        "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg?t=1798107365",
+        "normalPrice": 16599900,
+        "currentPrice": 9959900,
+        "discountPercent": 40,
+        "reviewCount": 298786
+      }
     }
   },
-  "lastRunAt": "2026-12-28T19:39:19.569Z"
+  "lastRunAt": "2026-12-29T02:43:14.763Z"
 }
